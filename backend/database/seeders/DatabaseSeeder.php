@@ -13,5 +13,7 @@ class DatabaseSeeder extends Seeder
         foreach (User::STAFF_ROLES as $role) {
             Role::findOrCreate($role, 'web');
         }
+
+        $this->call(SiteContentSeeder::class);
     }
 }
