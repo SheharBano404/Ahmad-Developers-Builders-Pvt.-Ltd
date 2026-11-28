@@ -13,7 +13,8 @@ import { ContactButton } from '../components/ContactTools'
 export default function PropertyDetail() {
   const { properties, projects } = useContent()
   const waLink = useWhatsApp()
-  const p = properties.find((x) => x.id === useParams().id)
+  const { id } = useParams()
+  const p = properties.find((x) => x.id === id)
   useSEO(p?.name, p?.description)
   if (!p) return <NotFound />
   const project = projects.find((x) => x.id === p.projectId), others = properties.filter((x) => x.id !== p.id).slice(0, 3)

@@ -11,7 +11,8 @@ import { useWhatsApp } from '../utils/whatsapp'
 export default function ProjectDetail() {
   const { projects, properties } = useContent()
   const waLink = useWhatsApp()
-  const p = projects.find((x) => x.id === useParams().id)
+  const { id } = useParams()
+  const p = projects.find((x) => x.id === id)
   useSEO(p?.name, p?.short)
   if (!p) return <NotFound />
   const imgs = [p.image, ...p.images].filter(Boolean), related = properties.filter((x) => x.projectId === p.id)

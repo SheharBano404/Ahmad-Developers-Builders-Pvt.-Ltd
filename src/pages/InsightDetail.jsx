@@ -5,7 +5,8 @@ import { PageHero, Breadcrumbs, Asset, ButtonLink } from '../components/ui'
 import NotFound from './NotFound'
 export default function InsightDetail() {
   const { insights: guides } = useContent()
-  const g = guides.find((x) => x.slug === useParams().slug)
+  const { slug } = useParams()
+  const g = guides.find((x) => x.slug === slug)
   useSEO(g?.title, g?.text)
   if (!g) return <NotFound />
   return <>

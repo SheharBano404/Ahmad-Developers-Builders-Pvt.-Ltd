@@ -99,3 +99,11 @@ Fresh SQLite migrations passed. The final suite passed with 26 tests and 264 ass
 Verified `release/adb-release-20261128-170757-cb5615-verified.zip` by extracting its 14,988 entries into an empty directory. Generated the app key, migrated and seeded a new SQLite database, cached configuration, routes and Blade views, and created a super administrator through the password prompts. The extracted app passed production HTTPS, contact, admin login page, seeded public content, enquiry and lead smoke checks. SHA-256 is `CE8BF121B4D277E575E0D125023014B31D7B2778D7F0B51538CB673E384C6BAF`.
 
 The local phase work is complete. Host-level TLS, Apache or Nginx upload rules, SMTP, authenticator enrollment and real content still need deployment or client verification. The public content security policy leaves Filament's third-party avatar requests blocked. The startup intro logo uses the original bundled image. The four npm audit findings remain pending approval for the proposed major upgrades.
+
+## Local Herd verification — 2026-11-29
+
+Completed full Herd for Windows onboarding and verified its PHP 8.5.13 CLI (ICU 77.1) with intl, gd, zip, mbstring, fileinfo, openssl, curl and pdo_sqlite. Restored Herd Lite's php.ini from its backup and verified matching hashes. Saved the original PATH values in `.local-tools/path-backup-20261129-000332.json` and moved full Herd to the front of the user PATH. All previous PATH entries and PHP installations were retained.
+
+Cleared Laravel caches and started Artisan at `127.0.0.1:8000` and Vite at `127.0.0.1:5173`. The existing SQLite database still has one active super administrator. Chrome verified all 14 admin sidebar routes, the profile page, and the Users and CEO edit pages using a disposable SQLite database and a temporary administrator. On Vite, Chrome verified all seven public landing routes, all 10 published detail routes and the client-side missing-page screen. The home-page check used reduced motion so its heading was visible without scrolling through the intro.
+
+Moved route parameter hooks out of the three detail-page lookup callbacks. The PHP suite passed on Herd with 26 tests and 264 assertions. The React build passed and generated the same CSS bundle as before. No image files changed.
