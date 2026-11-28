@@ -1,22 +1,19 @@
+import { useContent } from '../content'
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { MessageCircle, Send, Sparkles, UserRound } from 'lucide-react'
 import Modal from './Modal'
-import { COMPANY } from '../config'
-import { projects } from '../data/projects'
-import { properties } from '../data/properties'
-import { INTRO } from '../data/text'
-import { waLink } from '../utils/whatsapp'
+import { useWhatsApp } from '../utils/whatsapp'
 
 const Ctx = createContext(() => {})
 const first = [{ role: 'assistant', text: 'Hello. Ask me about ADB’s services, projects or how to see property pricing.' }]
 const suggestions = ['Explore ADB projects', 'How do I see pricing?', 'Consultancy aur services?']
 
 // Scripted answers (no AI service is connected).
-function answer(t) {
+function answer(t, settings) {
   if (/[؀-ۿ]/.test(t)) {
     if (/قیمت|بجٹ|پاؤنڈ/.test(t)) return 'قیمت دیکھنے کے لیے پراپرٹی پر See Pricing منتخب کریں اور اپنی کرنسی چنیں۔'
-    if (/رابط/.test(t)) return `آپ رابطہ صفحہ دیکھ سکتے ہیں یا ${COMPANY.email} پر ای میل کر سکتے ہیں۔`
+    if (/رابط/.test(t)) return `آپ رابطہ صفحہ دیکھ سکتے ہیں یا ${settings.company.email ?? ''} پر ای میل کر سکتے ہیں۔`
     return 'ADB تعمیرات، ٹاؤن پلاننگ اور آرکیٹیکچرل ڈیزائن کی خدمات پیش کرتا ہے۔ منصوبوں کی تفصیلات کے لیے Projects صفحہ دیکھیں۔'
   }
   if (/\b(kaise|kya|kahan|mein|kitni|aur|bata|mujhe|hai)\b/i.test(t)) {
@@ -24,15 +21,16 @@ function answer(t) {
     return 'ADB town planning, construction, consultancy aur architectural design ki services deta hai. Portfolio dekhne ke liye Projects kholein.'
   }
   if (/price|currency|budget|pkr|usd|aed|gbp/i.test(t)) return 'Open any property and press See Pricing, then choose PKR, GBP, USD or AED. Converted prices are approximate; please confirm final pricing with ADB.'
-  if (/contact|advisor|whatsapp|phone|office/i.test(t)) return `You can use the Contact page, WhatsApp, or email ${COMPANY.email}.`
+  if (/contact|advisor|whatsapp|phone|office/i.test(t)) return `You can use the Contact page, WhatsApp, or email ${settings.company.email ?? ''}.`
   if (/project|regal|heights|villa|homes|available|listing|apartment/i.test(t)) return 'ADB has worked on Regal City development and offers residential and mixed-use projects. Explore the projects below.'
-  if (/adb|services|about|construction|consult/i.test(t)) return `${INTRO} See Services for the full list.`
+  if (/adb|services|about|construction|consult/i.test(t)) return `${settings.intro ?? ''} See Services for the full list.`
   return 'I can answer common questions about ADB, its projects and pricing. For anything else, please contact the team.'
 }
 
 export const useContact = () => useContext(Ctx)
 export function ContactButton({ kind, subject, beforeOpen, className = '', label, variant = 'primary' }) {
   const open = useContact()
+  const waLink = useWhatsApp()
   if (kind === 'whatsapp')
     return <a className={`button button-outline ${className}`} target="_blank" rel="noreferrer"
       href={waLink(subject ? `Hello ADB, I would like to enquire about ${subject}.` : 'Hello ADB, I would like more information.')}><MessageCircle size={16} /> {label || 'WhatsApp'}</a>
@@ -41,6 +39,8 @@ export function ContactButton({ kind, subject, beforeOpen, className = '', label
 
 export default function ContactTools({ children }) {
   const { pathname } = useLocation()
+  const { projects, properties, settings } = useContent()
+  const waLink = useWhatsApp()
   const [active, setActive] = useState(null), [messages, setMessages] = useState(first), [input, setInput] = useState('')
   const [typing, setTyping] = useState(false), [enquiry, setEnquiry] = useState(false)
   const timer = useRef(null), bottom = useRef(null)
@@ -52,7 +52,7 @@ export default function ContactTools({ children }) {
   function send(v) {
     const text = v.trim(); if (!text || typing) return
     setMessages((o) => [...o, { role: 'visitor', text }]); setInput(''); setTyping(true)
-    timer.current = setTimeout(() => { setMessages((o) => [...o, { role: 'assistant', text: answer(text) }]); setTyping(false) }, 450)
+    timer.current = setTimeout(() => { setMessages((o) => [...o, { role: 'assistant', text: answer(text, settings) }]); setTyping(false) }, 450)
   }
   const showProjects = messages.length > 1 && /projects?|portfolio|listing/i.test(messages.at(-1)?.text ?? '')
   return (
@@ -60,9 +60,9 @@ export default function ContactTools({ children }) {
       {children}
       <div className="floating-contact" role="group" aria-label="Quick contact">
         <button type="button" className="float-button floating-ai" onClick={() => open({ kind: 'advisor' })} aria-label="Open ADB Property Advisor">
-          <img src="/contact/property-advisor.png" alt="" /><span className="float-label" aria-hidden="true">Contact ADB Advisor</span></button>
+          <img src="/contact-icons/property-advisor.png" alt="" /><span className="float-label" aria-hidden="true">Contact ADB Advisor</span></button>
         <a className="float-button floating-whatsapp" href={waLink(context ? `Hello ADB, I would like to enquire about ${context}.` : 'Hello ADB, I would like more information.')} target="_blank" rel="noreferrer" aria-label="Chat with ADB on WhatsApp">
-          <img src="/contact/whatsapp.png" alt="" /><span className="float-label" aria-hidden="true">Contact ADB Team</span></a>
+          <img src="/contact-icons/whatsapp.png" alt="" /><span className="float-label" aria-hidden="true">Contact ADB Team</span></a>
       </div>
       <Modal title="ADB Property Advisor" open={active?.kind === 'advisor'} onClose={() => setActive(null)} className="chat-dialog">
         <div className="chat-meta"><Sparkles size={14} /> Quick answers, scripted replies{context && <span> · {context}</span>}</div>
@@ -82,7 +82,7 @@ export default function ContactTools({ children }) {
           <a className="text-button" target="_blank" rel="noreferrer" href={waLink(context ? `Hello ADB, I would like to enquire about ${context}.` : 'Hello ADB, I would like to speak with a property advisor.')}>WhatsApp</a>
         </div>
         {enquiry && <div className="contact-choices"><p>Send an enquiry to the ADB team.</p>
-          <Link className="button button-primary" to={'/contact' + (context ? `?subject=${encodeURIComponent(context)}` : '')} onClick={() => setActive(null)}>Open enquiry form</Link></div>}
+          <Link className="button button-primary" to={{ pathname: '/contact', search: new URLSearchParams({ ...(context ? { subject: context } : {}), ...(ctxP ? { property: ctxP.id } : {}), ...(ctxJ ? { project: ctxJ.id } : {}) }).toString() }} onClick={() => setActive(null)}>Open enquiry form</Link></div>}
       </Modal>
     </Ctx.Provider>)
 }

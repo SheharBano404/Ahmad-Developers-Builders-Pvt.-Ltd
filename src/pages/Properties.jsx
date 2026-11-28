@@ -1,8 +1,7 @@
+import { useContent } from '../content'
 import { useState, useMemo } from 'react'
 import { Search } from 'lucide-react'
 import { useSEO } from '../utils/useSEO'
-import { properties } from '../data/properties'
-import { projects } from '../data/projects'
 import { PageHero, Breadcrumbs, EmptyState } from '../components/ui'
 import { PropertyCard } from '../components/Cards'
 import { useCurrency, CURRENCIES } from '../utils/currency'
@@ -18,7 +17,7 @@ export default function Properties() {
     const r = properties.filter((p) => (!q || `${p.name} ${p.location} ${p.category} ${p.ref}`.toLowerCase().includes(q)) &&
       (!f.category || p.category === f.category) && (!f.project || p.projectId === f.project) && (!f.location || p.location === f.location))
     return sort === 'name' ? [...r].sort((a, b) => a.name.localeCompare(b.name)) : sort === 'price' ? [...r].sort((a, b) => a.pricePKR - b.pricePKR) : r
-  }, [f, sort])
+  }, [f, sort, properties])
   const pages = Math.max(1, Math.ceil(list.length / PAGE)), up = (k) => (e) => setDraft({ ...draft, [k]: e.target.value })
   return <>
     <PageHero label="Property collection" title="Explore Properties" text="Browse properties and use See Pricing to view the price in your preferred currency."><Breadcrumbs items={[['Properties']]} /></PageHero>

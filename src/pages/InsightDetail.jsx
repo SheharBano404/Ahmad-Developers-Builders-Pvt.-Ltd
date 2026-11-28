@@ -1,6 +1,6 @@
+import { useContent } from '../content'
 import { useParams } from 'react-router-dom'
 import { useSEO } from '../utils/useSEO'
-import { guides } from '../data/insights'
 import { PageHero, Breadcrumbs, Asset, ButtonLink } from '../components/ui'
 import NotFound from './NotFound'
 export default function InsightDetail() {

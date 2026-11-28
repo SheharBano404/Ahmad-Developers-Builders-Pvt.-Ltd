@@ -1,7 +1,7 @@
+import { useContent } from '../content'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { useSEO } from '../utils/useSEO'
-import { guides } from '../data/insights'
 import { PageHero, Breadcrumbs, Asset } from '../components/ui'
 export default function Insights() {
   useSEO('Insights', 'Guides and updates about ADB projects and properties.')

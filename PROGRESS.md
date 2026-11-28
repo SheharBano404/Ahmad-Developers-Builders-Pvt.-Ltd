@@ -73,3 +73,11 @@ Added the scoped lead table and stage board, manual intake, assignment, query st
 Fresh SQLite migrations passed. `php artisan test` passed with 21 tests and 214 assertions. The suite submits a website enquiry, assigns it, logs a call, updates its status and moves it to Won. A second sales account cannot find, edit or export that lead.
 
 Next step is Phase 5: connect the existing React site to Laravel.
+
+## Phase 5
+
+Connected the React routes, global contact tools, footer, catalogue, CEO copy, team, settings and image slots to `/api/content`. Details wait for content before checking for a missing record, while the hero mounts immediately. Enquiry forms submit to Laravel and WhatsApp buttons remain available. Vite proxies API and upload requests. The contact icon directory moved to `public/contact-icons`, with both original files preserved. Laravel serves the built shell for browser routes.
+
+Fresh SQLite migrations passed. `php artisan test` passed with 22 tests and 224 assertions, and `npm run build:backend` passed. A local Chrome session reached the Filament dashboard after sign-in. The tool runtime disconnected during the remaining browser checks, so the saved edits, site refresh and enquiry flow still need a complete interactive run.
+
+Next step is Phase 6: security review, hardening and dependency audits.

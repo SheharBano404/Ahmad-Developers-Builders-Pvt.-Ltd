@@ -1,5 +1,5 @@
+import { useContent } from '../content'
 import { useSEO } from '../utils/useSEO'
-import { projects } from '../data/projects'
 import { PageHero, Breadcrumbs } from '../components/ui'
 import { ProjectCard } from '../components/Cards'
 export default function Projects() {
