@@ -16,7 +16,8 @@ class UploadedImage
         $file = $upload->getRealPath();
         $info = $file ? @getimagesize($file) : false;
 
-        if (! $info || $upload->getSize() > 5 * 1024 * 1024 || $info[0] * $info[1] > 16000000) {
+        if (! in_array(strtolower($upload->getClientOriginalExtension()), ['jpg', 'jpeg', 'png', 'webp'], true)
+            || ! $info || $upload->getSize() > 5 * 1024 * 1024 || $info[0] * $info[1] > 16000000) {
             throw ValidationException::withMessages([$field => 'Choose a JPEG, PNG or WebP under 5 MB and 16 megapixels.']);
         }
 

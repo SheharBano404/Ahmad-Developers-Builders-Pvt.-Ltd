@@ -81,3 +81,11 @@ Connected the React routes, global contact tools, footer, catalogue, CEO copy, t
 Fresh SQLite migrations passed. `php artisan test` passed with 22 tests and 224 assertions, and `npm run build:backend` passed. A local Chrome session reached the Filament dashboard after sign-in. The tool runtime disconnected during the remaining browser checks, so the saved edits, site refresh and enquiry flow still need a complete interactive run.
 
 Next step is Phase 6: security review, hardening and dependency audits.
+
+## Phase 6
+
+Added production-only HTTPS enforcement, HSTS, secure session defaults, no-store headers for staff and enquiry responses, public CSP with a hash for the original intro script, safe error templates, and public media and URL validation. Filament's separate CSP permits its Alpine expressions and inline bootstrap scripts. Filament authentication middleware now persists on Livewire requests.
+
+Fresh SQLite migrations passed and the React bundle built successfully. `php artisan test` passed with 25 tests and 255 assertions. Composer found no advisories. npm reported one high and three moderate package findings. Its proposed fixes require major Vite and React Router upgrades. Proof, advisory links and the proposed versions are in `SECURITY.md`.
+
+Next step is Phase 7: build a release ZIP and verify a clean extraction and install.

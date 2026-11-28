@@ -36,7 +36,7 @@ class PropertyResource extends ContentResource
                 ->disabled(fn () => ! static::canChangePrices()),
             Repeater::make('specs')->schema([static::text('label'), static::text('value')])->columns(2)->defaultItems(0),
             static::gallery('images'),
-            Repeater::make('videos')->schema([static::text('url')->url()->rules(['url:http,https'])])->defaultItems(0),
+            Repeater::make('videos')->schema([static::text('url')->url()->rules(['url:https'])])->defaultItems(0),
             Toggle::make('featured'), Toggle::make('is_sample')->label('Sample listing'),
             Toggle::make('published'), static::position(),
         ]);
