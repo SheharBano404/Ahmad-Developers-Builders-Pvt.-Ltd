@@ -49,3 +49,11 @@ Next step is Phase 2: content schema and baseline seed.
 Added content and enquiry migrations and models. The seed snapshot comes from the current frontend, including existing image paths, the three CEO paragraphs, company and hero copy, core values, and hours. The settings record marks the completed baseline import so re-seeding preserves later admin edits and deletions. Fresh SQLite migrations and seeding passed. `php artisan test` passed with 10 tests and 60 assertions, verifying 3 properties, 5 projects, 18 team members, 8 services and 2 insights.
 
 Next step is Phase 3: content screens, image handling and audit history.
+
+## Phase 3
+
+Added Filament screens for the content models and website enquiries, with editor and administrator policies. Property and project deletion is reversible. The price editor is restricted to administrators and staff with the property price permission. Image uploads are decoded and re-encoded with GD under random filenames, and cleanup checks for remaining references before deleting an uploaded file. The site originals remain available as reference images. Administrators can inspect the content change history.
+
+Fresh SQLite migrations passed. `php artisan test` passed with 14 tests and 111 assertions, including direct resource access, an attempted price change, an authorized price edit, photo replacement and rejection of a disguised script. The three-photo property, CEO photo and team removal flows are available for interactive verification in the admin panel.
+
+Next step is Phase 4: the public content API and website enquiry intake.

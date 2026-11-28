@@ -35,6 +35,7 @@ class UserResource extends Resource
                 'sales' => 'Sales',
             ]),
             Toggle::make('active')->default(true),
+            Toggle::make('edit_prices')->label('Can change property prices')->default(false),
         ]);
     }
 

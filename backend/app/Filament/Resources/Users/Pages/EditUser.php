@@ -19,6 +19,8 @@ class EditUser extends EditRecord
         unset($data['password'], $data['remember_token'], $data['app_authentication_secret']);
         $data['role'] = $this->getRecord()->getRoleNames()->first();
 
+        $data['edit_prices'] = $this->getRecord()->hasDirectPermission('prices.update');
+
         return $data;
     }
 
@@ -38,6 +40,8 @@ class EditUser extends EditRecord
             $user->active = $data['active'];
             $user->save();
             $user->syncRoles(Role::findOrCreate($data['role'], 'web'));
+
+            $user->syncPermissions($data['edit_prices'] ? ['prices.update'] : []);
 
             return $user;
         }, 3);

@@ -21,6 +21,8 @@ class CreateUser extends CreateRecord
             $user->save();
             $user->assignRole(Role::findOrCreate($data['role'], 'web'));
 
+            $user->syncPermissions($data['edit_prices'] ? ['prices.update'] : []);
+
             return $user;
         });
     }
