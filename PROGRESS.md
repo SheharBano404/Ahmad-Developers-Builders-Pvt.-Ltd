@@ -107,3 +107,11 @@ Completed full Herd for Windows onboarding and verified its PHP 8.5.13 CLI (ICU 
 Cleared Laravel caches and started Artisan at `127.0.0.1:8000` and Vite at `127.0.0.1:5173`. The existing SQLite database still has one active super administrator. Chrome verified all 14 admin sidebar routes, the profile page, and the Users and CEO edit pages using a disposable SQLite database and a temporary administrator. On Vite, Chrome verified all seven public landing routes, all 10 published detail routes and the client-side missing-page screen. The home-page check used reduced motion so its heading was visible without scrolling through the intro.
 
 Moved route parameter hooks out of the three detail-page lookup callbacks. The PHP suite passed on Herd with 26 tests and 264 assertions. The React build passed and generated the same CSS bundle as before. No image files changed.
+
+## Frontend handoff
+
+Added FRONTEND_SETUP.md with the Windows setup commands, two-server workflow, port and intl troubleshooting, and the public API contract. The Laravel example now uses the documented loopback origin and explains the SQLite and upload path defaults. Git ignores local dotenv variants while retaining the example templates.
+
+Verified the guide in a fresh local clone under .local-tools using Herd PHP 8.5.13 and Node 22.15.0. Installed locked dependencies, created both environment files and a fresh SQLite database, generated the key, migrated and seeded, created a super administrator interactively, and signed in through Filament. The existing project occupied 8000 and 5173, so the clone verified the alternate-port instructions on 8001 and 5174. Chrome rendered the Vite home page from the clone API. The site route and a seeded image also returned 200 from Laravel. Stopped the clone servers afterward.
+
+The clone passed 26 tests with 264 assertions and both frontend build commands. The branch history scan found no tracked local dotenv files, databases, uploaded media, vendor, Node modules or local tooling. The two upload-directory rules and the dotenv examples are tracked by design. Common credential patterns produced no matches. npm ci reported the four existing dependency audit findings (one high and three moderate).

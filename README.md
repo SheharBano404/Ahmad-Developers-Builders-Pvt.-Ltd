@@ -4,6 +4,8 @@ The existing React and Vite frontend uses the Laravel API for content and enquir
 
 ## Local setup
 
+See [FRONTEND_SETUP.md](FRONTEND_SETUP.md) for the complete Windows walkthrough and the public API contract.
+
 1. Install PHP 8.3 with the required extensions, Composer and Node. Run `npm ci` at the repository root.
 2. Install backend dependencies and set up the database using [backend/README.md](backend/README.md).
 3. Run `php artisan serve` from `backend/` and `npm run dev` from the root in a separate terminal. Vite proxies requests to Laravel. To use another Laravel address, copy the root `.env.example` to `.env` and set `ADB_API_PROXY_TARGET`.
