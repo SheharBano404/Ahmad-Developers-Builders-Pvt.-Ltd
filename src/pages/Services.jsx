@@ -2,6 +2,7 @@ import { useContent } from '../content'
 import { useSEO } from '../utils/useSEO'
 import { PageHero, Breadcrumbs, Asset, ButtonLink } from '../components/ui'
 export default function Services() {
+  const { services } = useContent()
   useSEO('Our Services', 'Planning, development, architecture, construction and related ADB services.')
   return <>
     <PageHero label="What we do" title="Our Services" text="Services documented in the ADB company profile."><Breadcrumbs items={[['Services']]} /></PageHero>

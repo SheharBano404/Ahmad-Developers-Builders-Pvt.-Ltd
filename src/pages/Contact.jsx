@@ -6,6 +6,8 @@ import { PageHero, Breadcrumbs } from '../components/ui'
 import Enquiry from '../components/Enquiry'
 import { useWhatsApp, generalMessage } from '../utils/whatsapp'
 export default function Contact() {
+  const { settings } = useContent()
+  const waLink = useWhatsApp()
   useSEO('Contact Us', 'Contact Ahmad Developers & Builders for property, project and construction enquiries.')
   const [q] = useSearchParams()
   return <>

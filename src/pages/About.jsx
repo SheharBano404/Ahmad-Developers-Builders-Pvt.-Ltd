@@ -4,6 +4,7 @@ import { Building2, Compass, DraftingCompass } from 'lucide-react'
 import { useSEO } from '../utils/useSEO'
 import { PageHero, Breadcrumbs, SectionHeading, Asset, ButtonLink } from '../components/ui'
 export default function About() {
+  const { team, ceo, settings } = useContent()
   useSEO('About Us', 'Company background, vision, mission, CEO message and team at Ahmad Developers & Builders.')
   return <>
     <PageHero label="The company" title="About ADB" text="Construction, real estate development and architectural design in Pakistan."><Breadcrumbs items={[['About Us']]} /></PageHero>

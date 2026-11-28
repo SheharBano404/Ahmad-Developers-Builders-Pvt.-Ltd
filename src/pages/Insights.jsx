@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { useSEO } from '../utils/useSEO'
 import { PageHero, Breadcrumbs, Asset } from '../components/ui'
 export default function Insights() {
+  const { insights: guides } = useContent()
   useSEO('Insights', 'Guides and updates about ADB projects and properties.')
   return <>
     <PageHero label="Property & developments" title="Insights" text="Guides and updates about ADB projects and properties."><Breadcrumbs items={[['Insights']]} /></PageHero>

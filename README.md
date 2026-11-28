@@ -1,12 +1,14 @@
-# ADB Website (React + plain CSS)
-Run: `npm install` then `npm run dev`. Build: `npm run build` (output in `dist/`; host with SPA fallback, `_redirects` included).
+# ADB Website
 
-## Manage content (all in src/)
-- Properties: `src/data/properties.js`. Add = copy an object with a new unique `id` and `ref`. Edit = change fields. Delete = remove the object. Remove `isSample:true` for real listings.
-- Prices: `pricePKR` (number, PKR only). Visitors convert to GBP/USD/AED on the site.
-- Images: put files in `public/properties/<id>/` and list `'/properties/<id>/1.jpg'` in `images` (thumbnails + lightbox).
-- Videos: add YouTube / Vimeo / .mp4 URLs to `videos` (hidden when empty, click-to-play).
-- Projects: `src/data/projects.js` (set `image` / `images` as files are added to `public/`).
-- WhatsApp number, email, phone, social links, form endpoint: `src/config.js`.
-- Currency: rates from open.er-api.com (no key), cached 12h in the browser.
-- Contact form: with no `FORM_ENDPOINT` it opens WhatsApp. For email, create a free Formspree form and paste its URL in `FORM_ENDPOINT`.
+The existing React and Vite frontend uses the Laravel API for content and enquiries. Staff manage content, users, website enquiries and leads through Filament at `/admin`. The backend uses SQLite locally.
+
+## Local setup
+
+1. Install PHP 8.3 with the required extensions, Composer and Node. Run `npm ci` at the repository root.
+2. Install backend dependencies and set up the database using [backend/README.md](backend/README.md).
+3. Run `php artisan serve` from `backend/` and `npm run dev` from the root in a separate terminal. Vite proxies requests to Laravel. To use another Laravel address, copy the root `.env.example` to `.env` and set `ADB_API_PROXY_TARGET`.
+4. Open `/admin` on the Laravel server and use the account created with `php artisan app:create-super-admin`.
+
+`npm run build:backend` installs the compiled site into the local Laravel tree. Open Laravel's `/contact` after the build to check a direct page visit.
+
+See [DEPLOY.md](DEPLOY.md) for the release ZIP, cPanel and VPS instructions, and [SECURITY.md](SECURITY.md) for the review and dependency audits.

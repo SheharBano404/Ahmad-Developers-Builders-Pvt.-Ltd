@@ -89,3 +89,13 @@ Added production-only HTTPS enforcement, HSTS, secure session defaults, no-store
 Fresh SQLite migrations passed and the React bundle built successfully. `php artisan test` passed with 25 tests and 255 assertions. Composer found no advisories. npm reported one high and three moderate package findings. Its proposed fixes require major Vite and React Router upgrades. Proof, advisory links and the proposed versions are in `SECURITY.md`.
 
 Next step is Phase 7: build a release ZIP and verify a clean extraction and install.
+
+## Phase 7
+
+Added the release builder, a production environment template and cPanel and Nginx/PHP-FPM deployment instructions. The release contains the built React bundle and 115 Composer production packages with an optimized autoloader. The archive check found no live environment file, application tests, Node modules, database files or uploaded media.
+
+Fresh SQLite migrations passed. The final suite passed with 26 tests and 264 assertions. The final React bundle built successfully. Chrome rendered updated vision and pricing, refreshed the built contact page and submitted an enquiry. The Filament vision and price saves were exercised in a feature test. Playwright was installed as a temporary browser verification tool inside the ignored local tools directory.
+
+Verified `release/adb-release-20261128-170757-cb5615-verified.zip` by extracting its 14,988 entries into an empty directory. Generated the app key, migrated and seeded a new SQLite database, cached configuration, routes and Blade views, and created a super administrator through the password prompts. The extracted app passed production HTTPS, contact, admin login page, seeded public content, enquiry and lead smoke checks. SHA-256 is `CE8BF121B4D277E575E0D125023014B31D7B2778D7F0B51538CB673E384C6BAF`.
+
+The local phase work is complete. Host-level TLS, Apache or Nginx upload rules, SMTP, authenticator enrollment and real content still need deployment or client verification. The public content security policy leaves Filament's third-party avatar requests blocked. The startup intro logo uses the original bundled image. The four npm audit findings remain pending approval for the proposed major upgrades.

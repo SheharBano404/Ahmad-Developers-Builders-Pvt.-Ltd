@@ -9,6 +9,8 @@ import Enquiry from '../components/Enquiry'
 import NotFound from './NotFound'
 import { useWhatsApp } from '../utils/whatsapp'
 export default function ProjectDetail() {
+  const { projects, properties } = useContent()
+  const waLink = useWhatsApp()
   const p = projects.find((x) => x.id === useParams().id)
   useSEO(p?.name, p?.short)
   if (!p) return <NotFound />

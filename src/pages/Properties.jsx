@@ -8,6 +8,7 @@ import { useCurrency, CURRENCIES } from '../utils/currency'
 const init = { text: '', category: '', project: '', location: '' }
 const PAGE = 6
 export default function Properties() {
+  const { properties, projects } = useContent()
   useSEO('Properties', 'Explore ADB properties: apartments, villas, houses and plots.')
   const { currency, setCurrency } = useCurrency()
   const [draft, setDraft] = useState(init), [f, setF] = useState(init), [sort, setSort] = useState('featured'), [page, setPage] = useState(1)

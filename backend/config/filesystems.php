@@ -32,7 +32,7 @@ return [
 
         'uploads' => [
             'driver' => 'local',
-            'root' => public_path('uploads'),
+            'root' => env('APP_PUBLIC_UPLOADS_PATH', public_path('uploads')),
             'url' => '/uploads',
             'visibility' => 'public',
             'throw' => false,

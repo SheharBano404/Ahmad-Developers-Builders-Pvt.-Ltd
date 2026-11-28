@@ -11,6 +11,8 @@ import NotFound from './NotFound'
 import { useWhatsApp, propertyMessage } from '../utils/whatsapp'
 import { ContactButton } from '../components/ContactTools'
 export default function PropertyDetail() {
+  const { properties, projects } = useContent()
+  const waLink = useWhatsApp()
   const p = properties.find((x) => x.id === useParams().id)
   useSEO(p?.name, p?.description)
   if (!p) return <NotFound />

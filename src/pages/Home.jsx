@@ -13,6 +13,13 @@ export default function Home() {
   useSEO('', 'Ahmad Developers & Builders: construction, real estate development and architectural design in Pakistan.')
   return <>
     <HeroStory />
+    <ContentBoundary><HomeContent /></ContentBoundary>
+  </>
+}
+
+function HomeContent() {
+  const { properties, projects, services, insights: guides, ceo, settings } = useContent()
+  return <>
     <section className="wrap section" id="properties">
       <SectionHeading label="The collection" title="Featured Properties" text="Explore ADB property listings." action={<ButtonLink to="/properties" variant="outline">View All Properties <ArrowRight size={16} /></ButtonLink>} />
       <div className="cards-grid">{properties.filter((p) => p.featured).slice(0, 3).map((p) => <PropertyCard key={p.id} p={p} />)}</div>
