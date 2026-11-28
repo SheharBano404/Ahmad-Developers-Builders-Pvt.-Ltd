@@ -65,3 +65,11 @@ Added the public content endpoints and aggregate `/api/content` endpoint. The AP
 Fresh SQLite migrations passed. `php artisan test` passed with 18 tests and 164 assertions, covering all public reads, unpublished records, validation, rate limiting, deduplication and mail failure.
 
 Next step is Phase 4B: staff sales tools and reporting.
+
+## Phase 4B
+
+Added the scoped lead table and stage board, manual intake, assignment, query status and contact timeline. Follow-up filters cover overdue and due-today leads. The manager dashboard reports stage, source and assignee counts, win rate among closed leads, and pending follow-ups. The CSV endpoint requires a manager or administrator and guards spreadsheet cells against formula interpretation.
+
+Fresh SQLite migrations passed. `php artisan test` passed with 21 tests and 214 assertions. The suite submits a website enquiry, assigns it, logs a call, updates its status and moves it to Won. A second sales account cannot find, edit or export that lead.
+
+Next step is Phase 5: connect the existing React site to Laravel.
