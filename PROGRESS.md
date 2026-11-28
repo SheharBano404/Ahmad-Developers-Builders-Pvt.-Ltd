@@ -57,3 +57,11 @@ Added Filament screens for the content models and website enquiries, with editor
 Fresh SQLite migrations passed. `php artisan test` passed with 14 tests and 111 assertions, including direct resource access, an attempted price change, an authorized price edit, photo replacement and rejection of a disguised script. The three-photo property, CEO photo and team removal flows are available for interactive verification in the admin panel.
 
 Next step is Phase 4: the public content API and website enquiry intake.
+
+## Phase 4
+
+Added the public content endpoints and aggregate `/api/content` endpoint. The API excludes unpublished and hidden records and retains the existing frontend keys. The enquiry endpoint validates data, limits requests, checks a honeypot, and stores enquiries with a corresponding lead and timeline entry. Normalized phone and email matching retain repeat enquiries on the same lead. Optional SMTP notifications run after the database transaction.
+
+Fresh SQLite migrations passed. `php artisan test` passed with 18 tests and 164 assertions, covering all public reads, unpublished records, validation, rate limiting, deduplication and mail failure.
+
+Next step is Phase 4B: staff sales tools and reporting.
