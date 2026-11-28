@@ -35,3 +35,11 @@ Created local branch `backend` from cloned commit `63d9008`. The original React 
 Installed portable PHP 8.3.37 and Composer 2.11.3 under the ignored `.local-tools/` directory. Verified PDO SQLite with an in-memory connection (SQLite 3.54.1) and confirmed curl, DOM, fileinfo, GD, intl, mbstring, OpenSSL, SQLite and zip are loaded. There is no Laravel app or migration suite at the Phase 0 baseline.
 
 Next step is Phase 1: Laravel, Filament and admin authorization.
+
+## Phase 1
+
+Implemented Laravel 13.44.1, Filament 5.12.0 and Spatie Permission 7.4.2. Added the admin panel, active staff access, server-side user policy, a prompted super-admin command, and protection for the last active super administrator. Login uses Filament's built-in rate limiting. Staff can enroll an authenticator from their profile. Fresh SQLite migrations and role seeding passed. `php artisan test` passed with 9 tests and 46 assertions, including direct URL checks for all four roles.
+
+Manual check: run `php artisan serve`, use the prompted command to create your administrator, and visit `/admin`. Enable an authenticator in your profile, create an editor, and verify that the editor receives a 403 for `/admin/users`.
+
+Next step is Phase 2: content schema and baseline seed.
