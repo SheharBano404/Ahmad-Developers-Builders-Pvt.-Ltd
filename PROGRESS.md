@@ -1,0 +1,37 @@
+﻿# Backend progress
+
+## Phase 0
+
+Created local branch `backend` from cloned commit `63d9008`. The original React build passed with Node 22.15.0, npm 10.9.2 and Vite 5.4.21. The audit reported one high and three moderate package findings involving Vite, esbuild and React Router. Both proposed direct dependency fixes are major upgrades. Codex was already installed.
+
+### Content inventory
+
+| Existing source | Editable content |
+| --- | --- |
+| `src/data/properties.js:8`, `src/pages/PropertyDetail.jsx:26` | Listings, references, descriptions, categories, availability, locations, integer PKR prices, project links, sample and featured flags, specs, photo galleries and videos |
+| `src/data/projects.js:2` | Project names, identifiers, tags, locations, descriptions, project details and images |
+| `src/data/services.js:2`, `src/pages/Services.jsx:9` | Eight titles and descriptions, with empty service image slots |
+| `src/data/insights.js:3` | Two insight articles and their slugs, categories, summaries, content and image slots |
+| `src/data/team.js:1`, `src/pages/About.jsx:32` | 18 names, roles and portraits in display order, plus team section introduction |
+| `src/data/team.js:3`, `src/pages/About.jsx:25`, `src/pages/Home.jsx:49` | CEO name, title, empty photo, three message paragraphs and home teaser |
+| `src/data/text.js:1`, `src/pages/About.jsx:14`, `src/pages/About.jsx:18` | Company introduction, vision, mission, history, and core values heading, text and items |
+| `src/config.js:2`, `src/config.js:14`, `src/components/Footer.jsx:18`, `src/components/Footer.jsx:38`, `src/pages/Contact.jsx:15` | Company identity, licence, address, phone, email, website, WhatsApp, social links and fallback, footer tagline and working hours |
+| `src/components/HeroStory.jsx:7`, `src/components/HeroStory.jsx:155`, `index.html:12`, `index.html:35`, `src/styles/main.css:121` | Hero headline, tagline, supporting copy, timed image sequence, blueprint, final image and intro logo |
+| `src/pages/Home.jsx:34`, `src/pages/About.jsx:12`, `src/styles/main.css:255`, `src/styles/main.css:266`, `src/styles/main.css:525` | Office image, contact backdrop and footer backdrop |
+| `src/pages/Home.jsx:22`, `src/pages/Home.jsx:40`, `src/pages/Home.jsx:60`, `src/components/ApproachTour.jsx:146` | Home section introductions, planning/design/delivery copy, closing CTA and tour poster/media |
+| `src/components/ui.jsx:7`, `index.html:4`, `src/utils/useSEO.js:3` | Brand mark, browser title, meta descriptions and Open Graph image |
+| `src/utils/whatsapp.js:3`, `src/components/Enquiry.jsx:5`, `src/components/ContactTools.jsx:63` | Enquiry and WhatsApp message defaults and contact shortcut icons |
+
+### Risks and placeholders
+
+- The contact icon directory collides with the contact page on Apache. Phase 5 moves it.
+- All three listings are samples. The office photo is missing and the CEO photo and Facebook URL are empty. Confirm production domain, host, real listings, staff and notification settings with the client.
+- The two tour videos total 42.3 MB. The existing media and behavior are preserved.
+- SQLite uses the PHP PDO driver and needs no database service. Production MySQL compatibility must be maintained in migrations. Host PHP extensions, document root control and upload script blocking need verification at deployment.
+- The hero's early static assets and React animation share image sources. Content wiring must preserve the intro timing and use existing media while the API loads.
+
+### Tool verification
+
+Installed portable PHP 8.3.37 and Composer 2.11.3 under the ignored `.local-tools/` directory. Verified PDO SQLite with an in-memory connection (SQLite 3.54.1) and confirmed curl, DOM, fileinfo, GD, intl, mbstring, OpenSSL, SQLite and zip are loaded. There is no Laravel app or migration suite at the Phase 0 baseline.
+
+Next step is Phase 1: Laravel, Filament and admin authorization.
