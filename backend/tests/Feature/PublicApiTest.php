@@ -47,6 +47,9 @@ class PublicApiTest extends TestCase
         $this->getJson('/api/insights/reading-a-property-gallery')->assertNotFound();
         $this->getJson('/api/insights/exploring-the-adb-portfolio')->assertOk();
         $this->getJson('/api/settings')->assertOk()->assertJsonStructure(['vision', 'mission']);
+        $this->getJson('/api/services')->assertOk()
+            ->assertJsonPath('0.2', '/adb/services/town-planner.webp')
+            ->assertJsonPath('7.2', '/adb/services/finishing-furnishing.webp');
         $this->getJson('/api/ceo')->assertOk()->assertJsonCount(3, 'message');
         $this->getJson('/api/content')->assertOk()->assertJsonCount(10, 'properties');
         $this->getJson('/api/enquiries')->assertStatus(405);

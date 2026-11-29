@@ -23,7 +23,7 @@ export default function Properties() {
   }, [f, sort, properties])
   const pages = Math.max(1, Math.ceil(list.length / PAGE)), up = (k) => (e) => setDraft({ ...draft, [k]: e.target.value })
   return <>
-    <PageHero label="Property collection" title="Explore Properties" text="Browse properties and enquire about pricing and availability."><Breadcrumbs items={[['Properties']]} /></PageHero>
+    <PageHero image="/adb/page-banners/properties.webp" label="Property collection" title="Explore Properties" text="Browse properties and enquire about pricing and availability."><Breadcrumbs items={[['Properties']]} /></PageHero>
     <div className="wrap section catalogue">
       <form className="catalogue-form" onSubmit={(e) => { e.preventDefault(); setF(draft); setPage(1) }}>
         <div className="filter-grid">

@@ -148,3 +148,38 @@ The frontend build passed, and Laravel passed 27 tests with 284 assertions. Chro
 Centered the admin avatar initials by their visible capital height. Chrome measured equal top and bottom space for the letter S, and the Laravel avatar test passed.
 
 Set the Filament admin panel favicon to the existing ADB mark used by the public website.
+
+## Services imagery
+
+Generated eight illustrative architectural images with the built-in ImageGen tool and saved the optimized 1440 × 960 WebP assets in `public/adb/services/`. Updated fresh seed data and migrated the eight existing service records with blank image fields. Existing admin-selected service images retain priority.
+
+The prompt set used crisp, natural daylight and a slate-blue, navy and warm limestone palette across eight scenes. It covered a town masterplan model, new roads and infrastructure, a plan consultation, a home under construction, a finished residential street, 2D drawings beside a 3D render, a living room opening onto a courtyard, and the joinery and furnishings of a finished living room.
+
+The production build and five Laravel content tests passed. Chrome decoded all eight images on both the Vite preview and the Laravel-served Services page.
+
+## Landing banners and taller project cards
+
+- Added six distinct ImageGen banners to Properties, Projects, Services, About, Insights and Contact. The images sit behind the existing banner layout with a navy overlay to keep headings readable. Detail pages use the record’s own image where available and the relevant section banner as a fallback.
+- Matched the height of Featured Projects and Projects cards to the 1178 × 1335 ADB Heights artwork. Project images use a full-frame fit to keep the building visible from roofline to ground.
+- Stretched the homepage About ADB image to the full height of its copy and button on two-column layouts. On smaller screens, the image and copy stack. A generated studio scene supplies the fallback for the company profile image.
+
+The ImageGen prompt set used quiet left-side space for headings, a panoramic center crop, realistic Pakistani architectural photography, slate-blue tones and warm stone. The six banner scenes show a finished villa street, a development district, a construction team, a modern studio exterior, an architecture editorial desk and an office entrance at dusk. The company profile prompt depicts an illustrative planning studio with a scale model and drawings.
+
+Saved the seven WebP assets in `public/adb/page-banners/`. The production build passed. Chrome verified that all six banners retain their existing height, four detail routes load their images, both project grids use the full ADB Heights aspect ratio, and the About ADB photo aligns with the copy and button on desktop and stacks on mobile.
+
+Restored all six landing banner images to their full 1536 × 512 source frames. The shared banner now scales each image proportionally to fit inside the existing height, with the navy background filling the surrounding space. The same sizing applies to detail-page banners.
+
+## Founder message and project card hover
+
+- Centered the full founder message section and its heading, name and role. The original paragraphs use justified alignment. The portrait and copy stack and center on smaller screens.
+- Increased the hover lift, scale and shadow on property and project cards. Nearby cards in the same grid receive a soft blur while the hovered card stays sharp. The effect applies on fine-pointer devices.
+
+The production build passed. Chrome verified the founder section at desktop and phone widths, the hover lift and same-grid blur on the homepage and both listings pages, and the return to a clear grid when the pointer moves away.
+
+Increased the property and project card hover to an 11 px lift and 5.5% scale with a stronger shadow.
+
+Increased the row and column gaps on property and project grids so lifted cards have visible clearance from their neighbors. Single-column grids use a 28 px row gap on phones.
+
+Applied the same clearance between the Properties results controls and the first row of cards. Aligned the CEO message label, name and role to the reading edge of the justified paragraphs.
+
+Kept the Request Pricing link text and icon white on hover within property cards.

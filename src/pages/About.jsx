@@ -7,9 +7,9 @@ export default function About() {
   const { team, ceo, settings } = useContent()
   useSEO('About Us', 'Company background, vision, mission, CEO message and team at Ahmad Developers & Builders.')
   return <>
-    <PageHero label="The company" title="About ADB" text="Construction, real estate development and architectural design in Pakistan."><Breadcrumbs items={[['About Us']]} /></PageHero>
+    <PageHero image="/adb/page-banners/about.webp" label="The company" title="About ADB" text="Construction, real estate development and architectural design in Pakistan."><Breadcrumbs items={[['About Us']]} /></PageHero>
     <section className="wrap section split">
-      <div className="editorial-photo"><Asset src={settings.images.office} alt="Building with ADB and Regal City signage" /></div>
+      <div className="editorial-photo"><Asset src={settings.images.office} fallback="/adb/page-banners/company-profile.webp" /></div>
       <div className="editorial-copy"><span className="eyebrow">Company profile</span><h2>Ahmad Developers & Builders</h2><p>{settings.intro}</p>
         <p>Licence No. {settings.company.licence}. {settings.companyHistory}</p>
         <dl className="statement-list" id="vision-mission"><div><dt>Our vision</dt><dd>{settings.vision}</dd></div><div><dt>Our mission</dt><dd>{settings.mission}</dd></div></dl></div>
@@ -25,7 +25,8 @@ export default function About() {
     <section className="wrap section leadership-strip" id="leadership">
       <div className="founder-photo"><Asset src={ceo.photo} alt={`${ceo.name}, ${ceo.title}`} /></div>
       <div className="editorial-copy"><span className="eyebrow">CEO message</span><h2>{ceo.name}</h2><p><strong>{ceo.title}</strong></p>
-        {ceo.message.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+        <div className="founder-message">{ceo.message.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
+      </div>
     </section>
     {ceo.gallery?.length > 0 && <section className="wrap section compact"><PhotoGallery images={ceo.gallery.map((item) => item.path)} captions={Object.fromEntries(ceo.gallery.map((item) => [item.path, item.caption]))} name={ceo.name} /></section>}
     <section className="paper-band" id="team"><div className="wrap section">
