@@ -17,7 +17,7 @@ export default function ProjectDetail() {
   if (!p) return <NotFound />
   const imgs = [p.image, ...p.images].filter(Boolean), related = properties.filter((x) => x.projectId === p.id)
   return <>
-    <PageHero label={p.tag} title={p.name} text={p.location || 'ADB project portfolio'}><Breadcrumbs items={[['Projects', '/projects'], [p.name]]} /></PageHero>
+    <PageHero image={p.image || p.images[0]} fallbackImage="/adb/page-banners/projects.webp" label={p.tag} title={p.name} text={p.location || 'ADB project portfolio'}><Breadcrumbs items={[['Projects', '/projects'], [p.name]]} /></PageHero>
     <div className="wrap section compact">
       <div className="detail-layout"><div className="detail-content">
         <PhotoGallery images={imgs} captions={p.imageCaptions} name={p.name} fit={p.id === 'adb-heights' ? 'contain' : undefined} />

@@ -41,8 +41,8 @@ function HomeContent() {
       <SectionHeading label="What we do" title="Our Services" text="From planning and design to construction, finishing and furnishing." action={<ButtonLink to="/services" variant="outline">View All Services <ArrowRight size={16} /></ButtonLink>} />
       <div className="service-grid">{services.slice(0, 6).map(([t, d], i) => { const I = icons[i]; return <article className="service-tile" key={t}><I size={25} strokeWidth={1.55} /><h3>{t}</h3><p>{d}</p></article> })}</div>
     </section>
-    <section className="paper-band"><div className="wrap section split">
-      <div className="editorial-photo"><Asset src={settings.images.office} alt="ADB and Regal City signage on a building" /></div>
+    <section className="paper-band"><div className="wrap section split home-about">
+      <div className="editorial-photo"><Asset src={settings.images.office} fallback="/adb/page-banners/company-profile.webp" /></div>
       <div className="editorial-copy"><span className="eyebrow">About ADB</span><h2>Ahmad Developers & Builders</h2><p>{settings.intro}</p>
         <dl className="statement-list"><div><dt>Our vision</dt><dd>{settings.vision}</dd></div><div><dt>Our mission</dt><dd>{settings.mission}</dd></div></dl>
         <ButtonLink to="/about" variant="outline">About the Company <ArrowRight size={16} /></ButtonLink></div>

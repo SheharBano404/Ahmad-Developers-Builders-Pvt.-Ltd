@@ -19,7 +19,7 @@ export default function PropertyDetail() {
   if (!p) return <NotFound />
   const project = projects.find((x) => x.id === p.projectId), others = properties.filter((x) => x.id !== p.id).slice(0, 3)
   return <>
-    <PageHero label={`${p.isSample ? 'Sample listing · ' : ''}${p.ref}`} title={p.name} text={p.location}><Breadcrumbs items={[['Properties', '/properties'], [p.name]]} /></PageHero>
+    <PageHero image={p.images[0]} fallbackImage="/adb/page-banners/properties.webp" label={`${p.isSample ? 'Sample listing · ' : ''}${p.ref}`} title={p.name} text={p.location}><Breadcrumbs items={[['Properties', '/properties'], [p.name]]} /></PageHero>
     <div className="wrap section compact">
       {p.isSample && <p className="notice">Sample listing for demonstration. Replace with confirmed property details.</p>}
       <div className="detail-layout property-detail-layout">

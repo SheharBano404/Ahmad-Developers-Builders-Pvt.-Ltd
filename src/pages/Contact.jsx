@@ -11,7 +11,7 @@ export default function Contact() {
   useSEO('Contact Us', 'Contact Ahmad Developers & Builders for property, project and construction enquiries.')
   const [q] = useSearchParams()
   return <>
-    <PageHero label="Get in touch" title="Contact ADB" text="Tell us what you are looking for and our team will get back to you."><Breadcrumbs items={[['Contact Us']]} /></PageHero>
+    <PageHero image="/adb/page-banners/contact.webp" label="Get in touch" title="Contact ADB" text="Tell us what you are looking for and our team will get back to you."><Breadcrumbs items={[['Contact Us']]} /></PageHero>
     <section className="wrap section compact"><div className="contact-layout">
       <div className="contact-main"><h2>Send an enquiry</h2><Enquiry key={q.get('subject') || ''} subject={q.get('subject') || ''} propertyId={q.get('property')} projectId={q.get('project')} /></div>
       <aside className="contact-panel" id="office"><span className="eyebrow">Company details</span><h2>Ahmad Developers & Builders</h2>

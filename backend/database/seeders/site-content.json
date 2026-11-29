@@ -195,6 +195,7 @@
   "services": [
     {
       "slug": "town-planner",
+      "image": "/adb/services/town-planner.webp",
       "title": "Town Planner",
       "description": "Planning of residential and commercial communities.",
       "position": 0,
@@ -202,6 +203,7 @@
     },
     {
       "slug": "town-developers",
+      "image": "/adb/services/town-developers.webp",
       "title": "Town Developers",
       "description": "Development of roads, infrastructure and community works.",
       "position": 1,
@@ -209,6 +211,7 @@
     },
     {
       "slug": "consultant",
+      "image": "/adb/services/consultant.webp",
       "title": "Consultant",
       "description": "Property and construction consultancy.",
       "position": 2,
@@ -216,6 +219,7 @@
     },
     {
       "slug": "construction",
+      "image": "/adb/services/construction.webp",
       "title": "Construction",
       "description": "Residential and commercial construction.",
       "position": 3,
@@ -223,6 +227,7 @@
     },
     {
       "slug": "real-estate",
+      "image": "/adb/services/real-estate.webp",
       "title": "Real Estate",
       "description": "Plots, houses, villas, commercial shops, heights and apartments.",
       "position": 4,
@@ -230,6 +235,7 @@
     },
     {
       "slug": "architect-2d-3d-designing",
+      "image": "/adb/services/architect-2d-3d-designing.webp",
       "title": "Architect 2D / 3D Designing",
       "description": "Plans, 3D images and renders with technical support.",
       "position": 5,
@@ -237,6 +243,7 @@
     },
     {
       "slug": "interior-exterior-designing",
+      "image": "/adb/services/interior-exterior-designing.webp",
       "title": "Interior & Exterior Designing",
       "description": "Making the best possible use of available space.",
       "position": 6,
@@ -244,6 +251,7 @@
     },
     {
       "slug": "finishing-furnishing",
+      "image": "/adb/services/finishing-furnishing.webp",
       "title": "Finishing & Furnishing",
       "description": "Finishing and furnishing to complete the home.",
       "position": 7,
