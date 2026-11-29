@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { Wallet } from 'lucide-react'
 import Modal from './Modal'
 import { useCurrency, CURRENCIES } from '../utils/currency'
-import { waLink, propertyMessage } from '../utils/whatsapp'
+import { useWhatsApp, propertyMessage } from '../utils/whatsapp'
 import { ButtonLink } from './ui'
 export default function PricingButton({ property }) {
+  const waLink = useWhatsApp()
   const [open, setOpen] = useState(false)
   const { currency, setCurrency, format, status, updated, stale } = useCurrency()
   const shown = format(property.pricePKR)

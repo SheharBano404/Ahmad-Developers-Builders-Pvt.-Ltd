@@ -39,7 +39,7 @@ function fitLine(line) {
   line.style.setProperty('--tour-fit-size', `${fontSize * available / textWidth}px`)
 }
 
-export default function ApproachTour() {
+export default function ApproachTour({ poster }) {
   const track = useRef(null)
   const stage = useRef(null)
   const video = useRef(null)
@@ -143,7 +143,7 @@ export default function ApproachTour() {
           key={reducedMotion ? 'playback' : 'scrub'}
           ref={video}
           className="approach-tour-media"
-          poster="/adb/approach-tour-poster.jpg"
+          poster={poster}
           width="1696"
           height="960"
           preload="metadata"

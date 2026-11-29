@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Expand, Play } from 'lucide-react'
 import Modal from './Modal'
 import { Asset, EmptyState } from './ui'
 import { parseVideo } from '../utils/video'
-export function PhotoGallery({ images, name, fit }) {
+export function PhotoGallery({ images, name, fit, captions = {} }) {
   const [i, setI] = useState(0), [open, setOpen] = useState(false), sx = useRef(null)
   const n = images.length
   if (!n) return <EmptyState title="Photography pending" text="ADB will supply approved photographs for this gallery." />
@@ -17,7 +17,7 @@ export function PhotoGallery({ images, name, fit }) {
         onTouchEnd={(e) => { const x = e.changedTouches[0].clientX; if (sx.current !== null && Math.abs(sx.current - x) > 48) move(sx.current > x ? 1 : -1); sx.current = null }}>
         <Asset src={images[i]} alt={`${name}, image ${i + 1}`} fit={fit} eager />{arrows}
         <button type="button" className="gallery-expand" onClick={() => setOpen(true)} aria-label="Open full-screen image"><Expand size={18} /></button>
-      </div></figure>
+      </div>{captions[images[i]] && <figcaption>{captions[images[i]]}</figcaption>}</figure>
       {n > 1 && <div className="thumbnails" aria-label="Select gallery image">{images.map((s, k) =>
         <button key={s + k} type="button" aria-pressed={i === k} aria-label={`View image ${k + 1}`} onClick={() => setI(k)}><Asset src={s} fit={fit} /></button>)}</div>}
       <Modal title={`Photo gallery · ${i + 1} / ${n}`} open={open} onClose={() => setOpen(false)} className="lightbox"

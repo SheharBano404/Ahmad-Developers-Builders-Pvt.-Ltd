@@ -1,3 +1,4 @@
+import { useContent } from '../content'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { ButtonLink } from './ui'
@@ -7,7 +8,7 @@ import { easeBetween, planCrop, projectPlan } from '../utils/heroPlan'
 const mediaPath = '/adb/hero-frames'
 const motionQuery = '(prefers-reduced-motion: reduce)'
 const scrubFraction = 0.72
-const headline = ['Developing places', 'Building for the future']
+const initialHeadline = ['Developing places', 'Building for the future']
 const constructionStages = [
   { file: 'foundation.jpg', start: 0.11, end: 0.23 },
   { file: 'ground-floor.jpg', start: 0.27, end: 0.38, rise: true },
@@ -21,6 +22,9 @@ function storyDistance(track, stage) {
 }
 
 export default function HeroStory() {
+  const { settings } = useContent()
+  const headline = settings.hero?.headline ?? initialHeadline
+  const blueprint = settings.images.blueprint || mediaPath + '/blueprint.jpg'
   const story = useRef(null)
   const stage = useRef(null)
   const plan = useRef(null)
@@ -137,28 +141,28 @@ export default function HeroStory() {
     <div ref={stage} className="hero">
       <div className="hero-visual" aria-hidden="true">
         {!isStatic && <>
-          <img className="hero-frame hero-frame-blueprint" src={`${mediaPath}/blueprint.jpg`} alt="" onError={() => setMediaUnavailable(true)} />
+          <img className="hero-frame hero-frame-blueprint" src={blueprint} alt="" onError={() => setMediaUnavailable(true)} />
           {constructionStages.map(({ file, rise }, index) => <img
             key={file}
             ref={(image) => { stageImages.current[index] = image }}
             className={`hero-frame hero-frame-stage${rise ? ' hero-frame-rise' : ''}`}
-            src={`${mediaPath}/${file}`}
+            src={settings.images[file.replace('.jpg', '')] || mediaPath + '/' + file}
             alt=""
             onError={() => setMediaUnavailable(true)}
           />)}
-          <div className="hero-plan" ref={plan} style={{ width: planCrop.width, height: planCrop.height, backgroundPosition: `-${planCrop.x}px -${planCrop.y}px` }} />
+          <div className="hero-plan" ref={plan} style={{ width: planCrop.width, height: planCrop.height, backgroundImage: 'url(' + blueprint + ')', backgroundPosition: `-${planCrop.x}px -${planCrop.y}px` }} />
         </>}
-        <img className="hero-frame hero-frame-final" src={`${mediaPath}/final-enhanced.jpg`} alt="" />
+        <img className="hero-frame hero-frame-final" src={settings.images.heroFinal || mediaPath + '/final-enhanced.jpg'} alt="" />
       </div>
       <div className="hero-shade" aria-hidden="true" />
       <div className="wrap hero-inner" id="hero-content">
-        <p className="hero-company hero-support">WE BUILD YOUR DREAMS</p>
+        <p className="hero-company hero-support">{settings.hero?.tagline ?? 'WE BUILD YOUR DREAMS'}</p>
         <h1 id="hero-title" aria-label={headline.join(' ')}>
           {headline.map((line, index) => <span key={line} className="hero-line" aria-hidden="true">
             {[...line].map((character, offset) => <span key={offset} className="hero-letter" style={{ '--letter-delay': `${(index === 0 ? 85 : 520) + offset * 21}ms` }}>{character}</span>)}
           </span>)}
         </h1>
-        <p className="hero-support">Explore our construction, real estate development and architectural design portfolio in Pakistan.</p>
+        <p className="hero-support">{settings.hero?.description ?? 'Explore our construction, real estate development and architectural design portfolio in Pakistan.'}</p>
         <div className="actions hero-actions">
           <ButtonLink to="/properties">Explore Properties <ArrowRight size={17} /></ButtonLink>
           <ButtonLink to="/about#leadership" variant="outline">A Message from the CEO</ButtonLink>

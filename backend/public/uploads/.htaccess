@@ -1,0 +1,9 @@
+Options -Indexes -ExecCGI
+SetHandler None
+<FilesMatch "^(?![a-f0-9-]{36}\.(?:jpg|png|webp)$)">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^[a-f0-9-]{36}\.(?:jpg|png|webp)$">
+    SetHandler None
+    Require all granted
+</FilesMatch>
