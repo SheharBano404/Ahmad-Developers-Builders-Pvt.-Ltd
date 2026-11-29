@@ -1,6 +1,6 @@
-<x-filament::section heading="Timeline">
+<x-filament::section heading="Timeline" class="adb-admin-timeline">
     @forelse ($events as $event)
-        <article class="border-b border-gray-200 py-3 dark:border-gray-700">
+        <article>
             <strong>{{ str($event->type)->replace('_', ' ')->headline() }}</strong>
             <p>{{ $event->created_at->format('d M Y, H:i') }} · {{ $event->user?->name ?? 'Website' }}</p>
             @if ($event->enquiry)
@@ -9,7 +9,7 @@
                     <p>{{ $event->enquiry->subject }}</p>
                 @endif
             @endif
-            <p class="whitespace-pre-wrap">{{ $event->body }}</p>
+            <p>{{ $event->body }}</p>
         </article>
     @empty
         <p>No activity recorded.</p>

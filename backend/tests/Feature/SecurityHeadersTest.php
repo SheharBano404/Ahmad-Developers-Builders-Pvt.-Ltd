@@ -60,7 +60,7 @@ class SecurityHeadersTest extends TestCase
         $data['images']['office'] = '//outside.example.test/photo.jpg';
         $settings->update(['content' => $data]);
 
-        $property = Property::firstOrFail();
+        $property = Property::where('published', true)->firstOrFail();
         $property->update([
             'images' => [['path' => '/adb/heights.jpg'], ['path' => '/uploads/../.env']],
             'videos' => [['url' => 'javascript:void(0)'], ['url' => 'https://youtu.be/dQw4w9WgXcQ']],

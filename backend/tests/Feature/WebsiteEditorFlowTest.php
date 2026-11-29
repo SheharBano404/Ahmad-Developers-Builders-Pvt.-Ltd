@@ -29,7 +29,7 @@ class WebsiteEditorFlowTest extends TestCase
             ->call('save')
             ->assertHasNoFormErrors();
 
-        Livewire::test(EditProperty::class, ['record' => Property::firstOrFail()->id])
+        Livewire::test(EditProperty::class, ['record' => Property::where('published', true)->orderBy('position')->firstOrFail()->id])
             ->fillForm(['price_pkr' => 7654321])
             ->call('save')
             ->assertHasNoFormErrors();

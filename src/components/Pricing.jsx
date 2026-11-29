@@ -8,6 +8,10 @@ export default function PricingButton({ property }) {
   const waLink = useWhatsApp()
   const [open, setOpen] = useState(false)
   const { currency, setCurrency, format, status, updated, stale } = useCurrency()
+  if (!(property.pricePKR > 0)) {
+    const query = new URLSearchParams({ subject: property.name, property: property.id })
+    return <ButtonLink to={`/contact?${query}`} variant="outline" className="price-trigger"><Wallet size={16} /> Request Pricing</ButtonLink>
+  }
   const shown = format(property.pricePKR)
   return <>
     <button type="button" className="button button-outline price-trigger" onClick={() => setOpen(true)}><Wallet size={16} /> See Pricing</button>

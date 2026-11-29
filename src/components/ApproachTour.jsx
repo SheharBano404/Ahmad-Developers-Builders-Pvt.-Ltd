@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 const motionQuery = '(prefers-reduced-motion: reduce)'
+let tourCompleted = false
 const captions = [
   [0, 'Living room', 'Floor plan'],
   [1.4, 'Living room', 'Walls & ceilings'],
@@ -39,16 +41,21 @@ function fitLine(line) {
   line.style.setProperty('--tour-fit-size', `${fontSize * available / textWidth}px`)
 }
 
-export default function ApproachTour({ poster }) {
+export default function ApproachTour({ poster, onDismiss }) {
   const track = useRef(null)
   const stage = useRef(null)
   const video = useRef(null)
   const titleLine = useRef(null)
   const detailLine = useRef(null)
-  const [caption, setCaption] = useState(0)
+  const resumePlayback = useRef(null)
+  const [completeOnMount] = useState(() => tourCompleted)
+  const [finished, setFinished] = useState(completeOnMount)
+  const [caption, setCaption] = useState(completeOnMount ? captions.length - 1 : 0)
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia(motionQuery).matches)
   const [unavailable, setUnavailable] = useState(false)
-  const scrub = !reducedMotion && !unavailable
+  const [needsGesture, setNeedsGesture] = useState(false)
+  const scrub = !completeOnMount && !reducedMotion && !unavailable
+  const pending = scrub && !finished
   const [, room, detail] = captions[caption]
 
   useLayoutEffect(() => {
@@ -74,35 +81,65 @@ export default function ApproachTour({ poster }) {
   }, [])
 
   useEffect(() => {
-    if (!scrub) return
+    if (!pending || !video.current) return
     const scrollport = document.getElementById('public-scrollport')
     if (!scrollport) return
 
     const section = track.current
     const panel = stage.current
     const media = video.current
-    let frame = 0
+    let videoFrame = 0
     let travel = 0
+    let progress = 0
+    let inView = false
+    let blocked = false
+    let playPending = false
+    let mounted = true
 
-    const update = () => {
-      frame = 0
-      if (travel <= 0) return
-
+    function followScroll() {
+      if (tourCompleted || travel <= 0) return
       const offset = scrollport.getBoundingClientRect().top - section.getBoundingClientRect().top
-      section.toggleAttribute('data-presenting', offset >= -1 && offset <= travel + 1)
-      if (!Number.isFinite(media.duration) || media.seeking) return
-      const progress = Math.min(1, Math.max(0, offset / travel))
-      const time = progress * Math.max(0, media.duration - 0.04)
-      // Seek to the newest scroll position as soon as the current seek finishes.
-      const difference = time - media.currentTime
-      if (Math.abs(difference) <= 0.024) return
-      const step = Math.min(Math.abs(difference), Math.max(1 / 30, Math.abs(difference) * 0.35))
-      media.currentTime += Math.sign(difference) * step
+      inView = offset >= -1
+      section.toggleAttribute('data-presenting', inView)
+      progress = Math.max(progress, offset >= travel - 2 ? 1 : offset / travel)
+      syncPlayback()
     }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
-    const measure = () => {
-      travel = section.offsetHeight - panel.offsetHeight
-      schedule()
+
+    function syncPlayback() {
+      if (blocked || !Number.isFinite(media.duration) || media.ended || tourCompleted) return
+      const remaining = progress * media.duration - media.currentTime
+      if (!inView || (progress < 1 && remaining <= 1 / 30)) {
+        media.pause()
+        return
+      }
+
+      // Play forward with the native decoder so fast scrolls keep every scene in order.
+      const rate = Math.min(2, Math.max(1, remaining / 4))
+      if (Math.abs(media.playbackRate - rate) >= 0.12) media.playbackRate = rate
+      if (!media.paused || playPending) return
+      playPending = true
+      media.muted = true
+      media.play().then(() => {
+        if (mounted) setNeedsGesture(false)
+      }).catch((error) => {
+        if (!mounted || error.name === 'AbortError') return
+        if (error.name === 'NotAllowedError') {
+          blocked = true
+          setNeedsGesture(true)
+        } else {
+          setUnavailable(true)
+        }
+      }).finally(() => { playPending = false })
+    }
+
+    function trackFrame() {
+      syncPlayback()
+      if (!tourCompleted) videoFrame = media.requestVideoFrameCallback(trackFrame)
+    }
+
+    function measure() {
+      travel = section.getBoundingClientRect().height - panel.getBoundingClientRect().height
+      followScroll()
     }
 
     const resize = new ResizeObserver(measure)
@@ -115,50 +152,85 @@ export default function ApproachTour({ poster }) {
     }, { root: scrollport, rootMargin: '1500px 0px' })
     nearby.observe(section)
 
-    scrollport.addEventListener('scroll', schedule, { passive: true })
-    media.addEventListener('loadedmetadata', schedule)
-    media.addEventListener('seeked', schedule)
+    scrollport.addEventListener('scroll', followScroll, { passive: true })
+    media.addEventListener('loadedmetadata', syncPlayback)
+    resumePlayback.current = () => {
+      blocked = false
+      syncPlayback()
+    }
+    if (media.requestVideoFrameCallback) videoFrame = media.requestVideoFrameCallback(trackFrame)
+    else media.addEventListener('timeupdate', syncPlayback)
     measure()
 
     return () => {
-      cancelAnimationFrame(frame)
+      mounted = false
+      resumePlayback.current = null
+      media.pause()
+      if (videoFrame) media.cancelVideoFrameCallback(videoFrame)
       resize.disconnect()
       nearby.disconnect()
       section.removeAttribute('data-presenting')
-      scrollport.removeEventListener('scroll', schedule)
-      media.removeEventListener('loadedmetadata', schedule)
-      media.removeEventListener('seeked', schedule)
+      scrollport.removeEventListener('scroll', followScroll)
+      media.removeEventListener('loadedmetadata', syncPlayback)
+      media.removeEventListener('timeupdate', syncPlayback)
     }
-  }, [scrub])
+  }, [pending])
+
+  useEffect(() => {
+    if (!finished) return
+    const scrollport = document.getElementById('public-scrollport')
+    const section = track.current
+    if (!scrollport || !section) return
+
+    function removeAfterExit() {
+      if (section.getBoundingClientRect().bottom > scrollport.getBoundingClientRect().top) return
+      const nextSection = section.nextElementSibling
+      if (!nextSection) return
+      const previousTop = nextSection.getBoundingClientRect().top
+      // Remove the retired tour and preserve the next section's position in the same paint.
+      flushSync(onDismiss)
+      scrollport.scrollTop += nextSection.getBoundingClientRect().top - previousTop
+    }
+
+    scrollport.addEventListener('scroll', removeAfterExit, { passive: true })
+    return () => scrollport.removeEventListener('scroll', removeAfterExit)
+  }, [finished, onDismiss])
+
+  function finish() {
+    tourCompleted = true
+    setCaption(captions.length - 1)
+    setFinished(true)
+  }
 
   function updateCaption(event) {
     const media = event.currentTarget
     if (!media.seeking) setCaption(captionAt(media.currentTime))
   }
 
-  return <section ref={track} className="approach-tour" data-scrub={scrub || undefined} aria-labelledby="approach-tour-title">
+  return <section ref={track} className="approach-tour" data-scrub={scrub || undefined} data-pending={pending || undefined} aria-labelledby="approach-tour-title">
     <div ref={stage} className="approach-tour-stage">
       <div className="approach-tour-frame">
-        <video
-          key={reducedMotion ? 'playback' : 'scrub'}
+        {completeOnMount ? <img className="approach-tour-media" src="/adb/approach-tour-final.webp" alt="Finished garden" /> : <video
           ref={video}
           className="approach-tour-media"
           poster={poster}
-          width="1696"
-          height="960"
+          width="1920"
+          height="1086"
           preload="metadata"
           playsInline
           muted
-          controls={reducedMotion}
+          controls={!finished && (reducedMotion || unavailable)}
           aria-label="A blueprint-to-finish tour of the living room, kitchen, bedroom, bathroom, pool and garden"
           onError={() => setUnavailable(true)}
           onLoadedMetadata={updateCaption}
-          onSeeked={updateCaption}
           onTimeUpdate={updateCaption}
+          onEnded={finish}
         >
-          {!reducedMotion && <source src="/adb/approach-tour-scroll-hd.webm" type="video/webm" />}
-          <source src="/adb/approach-tour.mp4" type="video/mp4" />
-        </video>
+          <source src="/adb/approach-tour-enhanced.mp4" type="video/mp4" />
+          <source src="/adb/approach-tour-scroll-hd.webm" type="video/webm" />
+          <source src="/adb/approach-tour.mp4" type="video/mp4" onError={() => setUnavailable(true)} />
+        </video>}
+        {pending && needsGesture && <button type="button" className="button button-primary approach-tour-play" onClick={() => resumePlayback.current?.()}>Enable video</button>}
         <h2 id="approach-tour-title" className="approach-tour-title"><span ref={titleLine}>From Blueprint to Finish</span></h2>
         <div className="approach-tour-caption"><strong>{room}</strong><span ref={detailLine}>{detail}</span></div>
       </div>

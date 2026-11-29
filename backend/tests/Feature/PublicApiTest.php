@@ -19,31 +19,36 @@ class PublicApiTest extends TestCase
 
     private const FORM = [
         'name' => 'A customer', 'phone' => '0325 1234567', 'email' => 'first@example.test',
-        'message' => 'I would like more information on this apartment.',
-        'propertyId' => 'adb-heights-type-a',
+        'message' => 'I would like more information on this home.',
+        'propertyId' => 'adb-home-01',
     ];
 
     public function test_public_content_endpoints_preserve_shape_and_hide_unpublished_records(): void
     {
         $this->seed();
-        Property::where('slug', 'adb-heights-type-b')->update(['published' => false]);
-        Project::where('slug', 'adb-heights')->update(['published' => false]);
+        $project = Project::where('slug', 'adb-100-homes')->firstOrFail();
+        Property::where('slug', 'adb-home-01')->update(['project_id' => $project->id]);
+        Property::where('slug', 'adb-home-02')->update(['published' => false]);
+        $project->update(['published' => false]);
         Insight::where('slug', 'reading-a-property-gallery')->update(['published' => false]);
         TeamMember::where('slug', 'team-18')->update(['visible' => false]);
-        foreach (['properties' => 2, 'projects' => 4, 'insights' => 1, 'services' => 8, 'team' => 17] as $collection => $count) {
+        foreach (['properties' => 10, 'projects' => 4, 'insights' => 1, 'services' => 8, 'team' => 17] as $collection => $count) {
             $this->getJson('/api/'.$collection)->assertOk()->assertJsonCount($count);
         }
 
-        $this->getJson('/api/properties/adb-heights-type-a')->assertOk()->assertJsonPath('pricePKR', 25000000)
-            ->assertJsonPath('projectId', null)->assertJsonPath('images.0', '/adb/heights.jpg');
-        $this->getJson('/api/properties/adb-heights-type-b')->assertNotFound();
-        $this->getJson('/api/projects/adb-heights')->assertNotFound();
-        $this->getJson('/api/projects/adb-100-homes')->assertOk();
+        $this->getJson('/api/properties/adb-home-01')->assertOk()->assertJsonPath('pricePKR', 0)
+            ->assertJsonPath('projectId', null)->assertJsonPath('isSample', false)
+            ->assertJsonPath('images.0', '/adb/property-media/adb-home-01.webp')->assertJsonCount(1, 'images');
+        $this->getJson('/api/properties/adb-home-02')->assertNotFound();
+        $this->getJson('/api/properties/adb-heights-type-a')->assertNotFound();
+        $this->getJson('/api/projects/adb-100-homes')->assertNotFound();
+        $this->getJson('/api/projects/adb-heights')->assertOk()
+            ->assertJsonPath('image', '/adb/property-media/adb-heights-exterior.webp')->assertJsonCount(2, 'images');
         $this->getJson('/api/insights/reading-a-property-gallery')->assertNotFound();
         $this->getJson('/api/insights/exploring-the-adb-portfolio')->assertOk();
         $this->getJson('/api/settings')->assertOk()->assertJsonStructure(['vision', 'mission']);
         $this->getJson('/api/ceo')->assertOk()->assertJsonCount(3, 'message');
-        $this->getJson('/api/content')->assertOk()->assertJsonCount(2, 'properties');
+        $this->getJson('/api/content')->assertOk()->assertJsonCount(10, 'properties');
         $this->getJson('/api/enquiries')->assertStatus(405);
         $this->getJson('/api/users')->assertNotFound();
     }
@@ -58,8 +63,8 @@ class PublicApiTest extends TestCase
         $this->assertDatabaseCount(Lead::class, 1);
         $this->assertDatabaseCount(Enquiry::class, 3);
         $lead = Lead::firstOrFail();
-        $this->assertSame('adb-heights-type-a', $lead->property->slug);
-        $this->assertSame('adb-heights', $lead->project->slug);
+        $this->assertSame('adb-home-01', $lead->property->slug);
+        $this->assertNull($lead->project);
         $this->assertSame(['website_enquiry', 'repeat_enquiry', 'repeat_enquiry'], $lead->events()->orderBy('id')->pluck('type')->all());
     }
 

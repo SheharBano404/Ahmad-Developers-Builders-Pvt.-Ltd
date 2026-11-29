@@ -9,6 +9,7 @@ const mediaPath = '/adb/hero-frames'
 const motionQuery = '(prefers-reduced-motion: reduce)'
 const scrubFraction = 0.72
 const initialHeadline = ['Developing places', 'Building for the future']
+let heroCompleted = false
 const constructionStages = [
   { file: 'foundation.jpg', start: 0.11, end: 0.23 },
   { file: 'ground-floor.jpg', start: 0.27, end: 0.38, rise: true },
@@ -31,8 +32,9 @@ export default function HeroStory() {
   const stageImages = useRef([])
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia(motionQuery).matches)
   const [mediaUnavailable, setMediaUnavailable] = useState(false)
-  const [revealed, setRevealed] = useState(false)
-  const isStatic = reducedMotion || mediaUnavailable
+  const [completeOnMount] = useState(() => heroCompleted)
+  const [revealed, setRevealed] = useState(completeOnMount)
+  const isStatic = reducedMotion || mediaUnavailable || completeOnMount
   const phase = isStatic || revealed ? 'final' : 'intro'
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export default function HeroStory() {
   }, [])
 
   useEffect(() => {
-    if (isStatic) return
+    if (isStatic || heroCompleted) return
 
     const scrollport = document.getElementById('public-scrollport')
     const track = story.current
@@ -65,19 +67,20 @@ export default function HeroStory() {
     }
 
     let request = 0
-    let final = false
+    let furthestProgress = 0
     let distance = storyDistance(track, viewport)
     let { clientWidth: width, clientHeight: height } = viewport
     const desktop = window.matchMedia('(min-width: 769px)')
 
     function schedule() {
-      if (!request) request = requestAnimationFrame(update)
+      if (!heroCompleted && !request) request = requestAnimationFrame(update)
     }
 
     function update() {
       request = 0
       const position = scrollport.getBoundingClientRect().top - track.getBoundingClientRect().top
-      const progress = Math.max(0, Math.min(1, position / Math.max(1, distance)))
+      const progress = Math.max(furthestProgress, Math.min(1, position / Math.max(1, distance)))
+      furthestProgress = progress
       const zoom = 1 + Math.sin(progress * Math.PI) * 0.018
       const planOpacity = easeBetween(progress, 0.025, 0.065) * (1 - easeBetween(progress, 0.195, 0.25))
       const blueprintOpacity = 1 - easeBetween(progress, 0.04, 0.135)
@@ -104,10 +107,9 @@ export default function HeroStory() {
       viewport.style.setProperty('--hero-render-edge', `${renderReveal * 124}%`)
       viewport.style.setProperty('--hero-zoom', zoom)
 
-      const atEnd = progress === 1
-      if (atEnd !== final) {
-        final = atEnd
-        setRevealed(atEnd)
+      if (progress === 1) {
+        heroCompleted = true
+        setRevealed(true)
       }
     }
 
@@ -120,7 +122,6 @@ export default function HeroStory() {
     observer.observe(track)
     observer.observe(viewport)
     scrollport.addEventListener('scroll', schedule, { passive: true })
-    setRevealed(false)
     schedule()
 
     return () => {

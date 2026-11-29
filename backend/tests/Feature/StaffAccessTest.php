@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Models\User;
+use DOMDocument;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -40,6 +41,33 @@ class StaffAccessTest extends TestCase
         $this->get('/admin/users')->assertRedirect('/admin/login');
         $disabled = User::factory()->create(['active' => false])->assignRole('editor');
         $this->actingAs($disabled)->get('/admin')->assertForbidden();
+    }
+
+    public function test_admin_avatars_use_white_email_initials_and_distinct_account_colors(): void
+    {
+        $this->seed();
+        $users = User::factory()->count(3)->sequence(
+            ['email' => 'sana@example.test'],
+            ['email' => 'sidra@example.test'],
+            ['email' => '0staff@example.test'],
+        )->create()->each->assignRole('editor');
+
+        $this->actingAs($users->first())->get('/admin')->assertOk()
+            ->assertSee('data:image/svg+xml;base64,')
+            ->assertDontSee('ui-avatars.com');
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+
+        $colors = [];
+        foreach (['S', 'S', '0'] as $index => $expected) {
+            $url = Filament::getUserAvatarUrl($users[$index]);
+            $svg = new DOMDocument;
+            $this->assertTrue($svg->loadXML(base64_decode(explode(',', $url, 2)[1])));
+            $text = $svg->getElementsByTagName('text')->item(0);
+            $this->assertSame($expected, $text->textContent);
+            $this->assertSame('#fff', $text->getAttribute('fill'));
+            $colors[] = $svg->getElementsByTagName('rect')->item(0)->getAttribute('fill');
+        }
+        $this->assertCount(3, array_unique($colors));
     }
 
     public function test_super_admin_creates_an_editor_and_cannot_deactivate_last_admin(): void

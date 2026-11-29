@@ -1,0 +1,39 @@
+.adb-admin-card-layout {
+    container: adb-admin-cards / inline-size;
+}
+
+.adb-admin-card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+@container adb-admin-cards (min-width: 32rem) {
+    .adb-admin-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container adb-admin-cards (min-width: 48rem) {
+    .adb-admin-card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.adb-admin-card-grid .fi-section-content,
+.adb-admin-timeline .fi-section-content {
+    display: grid;
+    gap: .75rem;
+}
+
+.adb-admin-timeline article + article {
+    padding-block-start: .75rem;
+    border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.adb-admin-timeline article p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

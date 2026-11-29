@@ -1,10 +1,10 @@
 <x-filament-panels::page>
-    <div class="flex gap-4 overflow-x-auto pb-3">
-        @foreach ($columns as $stage => $column)
-            <div class="shrink-0" style="width: 15rem">
+    <div class="adb-admin-card-layout">
+        <div class="adb-admin-card-grid">
+            @foreach ($columns as $stage => $column)
                 <x-filament::section :heading="$column['label'].' ('.$column['count'].')'">
                     @forelse ($column['leads'] as $lead)
-                        <p class="mb-3">
+                        <p>
                             <x-filament::link :href="\App\Filament\Resources\Leads\LeadResource::getUrl('edit', ['record' => $lead])">
                                 {{ $lead->name }}
                             </x-filament::link>
@@ -22,7 +22,7 @@
                         </x-filament::link>
                     @endif
                 </x-filament::section>
-            </div>
-        @endforeach
+            @endforeach
+        </div>
     </div>
 </x-filament-panels::page>

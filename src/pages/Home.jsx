@@ -1,4 +1,5 @@
 import { ContentBoundary, useContent } from '../content'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowDown, ArrowRight, Building2, Compass, DraftingCompass, Hammer, PanelsTopLeft, UsersRound } from 'lucide-react'
 import { useSEO } from '../utils/useSEO'
@@ -9,6 +10,9 @@ import ApproachTour from '../components/ApproachTour'
 import { ContactButton } from '../components/ContactTools'
 import { ArrowUpRight } from 'lucide-react'
 const icons = [Compass, Building2, UsersRound, Hammer, PanelsTopLeft, DraftingCompass]
+const approachIcons = [Compass, DraftingCompass, Hammer]
+let tourDismissed = false
+
 export default function Home() {
   useSEO('', 'Ahmad Developers & Builders: construction, real estate development and architectural design in Pakistan.')
   return <>
@@ -19,6 +23,11 @@ export default function Home() {
 
 function HomeContent() {
   const { properties, projects, services, insights: guides, ceo, settings } = useContent()
+  const [showTour, setShowTour] = useState(() => !tourDismissed)
+  const dismissTour = useCallback(() => {
+    tourDismissed = true
+    setShowTour(false)
+  }, [])
   return <>
     <section className="wrap section" id="properties">
       <SectionHeading label="The collection" title="Featured Properties" text="Explore ADB property listings." action={<ButtonLink to="/properties" variant="outline">View All Properties <ArrowRight size={16} /></ButtonLink>} />
@@ -41,13 +50,13 @@ function HomeContent() {
     <section className="wrap section" id="approach">
       <SectionHeading label="From planning to construction" title="The ADB Approach" />
       <div className="approach-grid">
-        {settings.approach.map(({ title, text }, index) => {
-          const Icon = [Compass, DraftingCompass, Hammer][index]
+        {settings.approach.filter(({ title, text }) => title.trim() !== '{t}' && text.trim() !== '{d}').map(({ title, text }, index) => {
+          const Icon = approachIcons[index]
           return <article key={title}>{Icon && <Icon />}<h3>{title}</h3><p>{text}</p></article>
         })}</div>
-      <p className="approach-tour-lead">See how each plan becomes a finished space <ArrowDown size={20} aria-hidden="true" /></p>
+      {showTour && <p className="approach-tour-lead">See how each plan becomes a finished space <ArrowDown size={20} aria-hidden="true" /></p>}
     </section>
-    <ApproachTour poster={settings.images.tourPoster} />
+    {showTour && <ApproachTour poster={settings.images.tourPoster} onDismiss={dismissTour} />}
     <section className="paper-band"><div className="wrap section leadership-strip">
       <div className="founder-photo"><Asset src={ceo.photo} alt={`${ceo.name}, ${ceo.title}`} /></div>
       <div className="editorial-copy"><span className="eyebrow">Leadership & team</span><h2>A message from our founder</h2>

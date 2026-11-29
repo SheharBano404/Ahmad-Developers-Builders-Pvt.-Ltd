@@ -115,3 +115,36 @@ Added FRONTEND_SETUP.md with the Windows setup commands, two-server workflow, po
 Verified the guide in a fresh local clone under .local-tools using Herd PHP 8.5.13 and Node 22.15.0. Installed locked dependencies, created both environment files and a fresh SQLite database, generated the key, migrated and seeded, created a super administrator interactively, and signed in through Filament. The existing project occupied 8000 and 5173, so the clone verified the alternate-port instructions on 8001 and 5174. Chrome rendered the Vite home page from the clone API. The site route and a seeded image also returned 200 from Laravel. Stopped the clone servers afterward.
 
 The clone passed 26 tests with 264 assertions and both frontend build commands. The branch history scan found no tracked local dotenv files, databases, uploaded media, vendor, Node modules or local tooling. The two upload-directory rules and the dotenv examples are tracked by design. Common credential patterns produced no matches. npm ci reported the four existing dependency audit findings (one high and three moderate).
+
+## One-time scroll reveals and verified property media
+
+- Made the homepage hero construction sequence play forward once per page load and retain the finished house image. The Blueprint to Finish tour plays the source sequence forward and holds the following section until the final video frame is reached, including after a fast scroll.
+- Re-encoded the full Blueprint to Finish source at 1920 × 1086 with light noise reduction and sharpening. The export preserves the original sequence, soundtrack and all 1,061 video frames. Refreshed the opening poster and added a still of the finished garden for repeat visits within the same page load.
+- Changed text, image and card entrance animations to a top-to-bottom reveal in place. Each element reveals once per page load. The effect respects reduced-motion settings and includes content loaded from Laravel after the initial render.
+- Removed the placeholder tile from The ADB Approach and kept the Planning, Design and Delivery tiles.
+- Reviewed the supplied home photos and grouped three views of the same house. Published 11 distinct homes using one daylight exterior each and kept three featured on the homepage. The listings use internal references and accept enquiries for location, price and availability because the supplied photos did not include those details. The original sample apartment records are unpublished and retained for existing references.
+- Converted the selected HEIC originals to web-ready images with a 1,920-pixel long edge, gentle contrast and sharpening.
+- Added the supplied ADB Heights exterior rendering as the project cover and the balcony and parking renderings to its gallery. A Laravel content migration applies the update to existing installations, and fresh seeds use the same media.
+
+The production build passed, the migration ran on the local database, and Laravel passed 26 tests with 271 assertions. Chrome verified the one-time top-to-bottom reveal, the fast-scroll video hold, all six tour scenes in sequence, both final frames across in-site navigation, and the reload and reduced-motion behavior. It also verified a home listing and the three ADB Heights visuals.
+
+## Blueprint to Finish scroll and project card sizing
+
+- The tour advances toward the position reached by the visitor's scroll and pauses there. The sticky video remains the last visible section until playback reaches the final frame. After that, the page waits for the visitor to scroll onward.
+- Once the visitor has scrolled fully past the completed tour, the page removes the video, its scroll space and its introductory line while preserving the next section's viewport position. Reloading the page restores the tour.
+- The video window keeps the source aspect ratio and fits the entire frame on short screens. A browser that blocks video playback offers an enable button while leaving the tour pinned.
+- Project card images fill each card edge to edge in Featured Projects and on the Projects page. The crop favors the upper part of the photograph to keep building rooflines visible. The project detail galleries retain their existing image fit.
+
+The frontend build passed. Desktop Chrome verified wheel-driven playback and pause, a fast-scroll hold, playback recovery, a stationary page at the final frame, scroll-position preservation after removal, and edge-to-edge cards. Mobile landscape emulation verified that the whole video frame fits, playback advances with scroll, and reload restores the tour.
+
+## Approach spacing and admin dashboard layout
+
+- Restored matching top and bottom spacing around The ADB Approach after the completed tour and its introductory line are removed. The tighter spacing still applies while the tour is present.
+- Added local Filament avatars with a white capital email initial and a stable solid background derived from the account ID. Accounts with the same initial are visually distinct.
+- Set the Lead Board and Sales Dashboard to three columns when the admin content area is wide enough, two on medium widths and one on narrow screens. Added consistent card gaps and separated entries on the lead timeline.
+
+The frontend build passed, and Laravel passed 27 tests with 284 assertions. Chrome verified Approach spacing at desktop, tablet and phone widths. In the admin panel, it verified the local avatar, both responsive card grids, the timeline spacing, and layout on the Users, Properties, Projects and Leads tabs.
+
+Centered the admin avatar initials by their visible capital height. Chrome measured equal top and bottom space for the letter S, and the Laravel avatar test passed.
+
+Set the Filament admin panel favicon to the existing ADB mark used by the public website.
