@@ -1,3 +1,4 @@
+import { useContent } from '../content'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { ButtonLink } from './ui'
@@ -7,7 +8,8 @@ import { easeBetween, planCrop, projectPlan } from '../utils/heroPlan'
 const mediaPath = '/adb/hero-frames'
 const motionQuery = '(prefers-reduced-motion: reduce)'
 const scrubFraction = 0.72
-const headline = ['Developing places', 'Building for the future']
+const initialHeadline = ['Developing places', 'Building for the future']
+let heroCompleted = false
 const constructionStages = [
   { file: 'foundation.jpg', start: 0.11, end: 0.23 },
   { file: 'ground-floor.jpg', start: 0.27, end: 0.38, rise: true },
@@ -21,14 +23,18 @@ function storyDistance(track, stage) {
 }
 
 export default function HeroStory() {
+  const { settings } = useContent()
+  const headline = settings.hero?.headline ?? initialHeadline
+  const blueprint = settings.images.blueprint || mediaPath + '/blueprint.jpg'
   const story = useRef(null)
   const stage = useRef(null)
   const plan = useRef(null)
   const stageImages = useRef([])
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia(motionQuery).matches)
   const [mediaUnavailable, setMediaUnavailable] = useState(false)
-  const [revealed, setRevealed] = useState(false)
-  const isStatic = reducedMotion || mediaUnavailable
+  const [completeOnMount] = useState(() => heroCompleted)
+  const [revealed, setRevealed] = useState(completeOnMount)
+  const isStatic = reducedMotion || mediaUnavailable || completeOnMount
   const phase = isStatic || revealed ? 'final' : 'intro'
 
   useEffect(() => {
@@ -50,7 +56,7 @@ export default function HeroStory() {
   }, [])
 
   useEffect(() => {
-    if (isStatic) return
+    if (isStatic || heroCompleted) return
 
     const scrollport = document.getElementById('public-scrollport')
     const track = story.current
@@ -61,19 +67,20 @@ export default function HeroStory() {
     }
 
     let request = 0
-    let final = false
+    let furthestProgress = 0
     let distance = storyDistance(track, viewport)
     let { clientWidth: width, clientHeight: height } = viewport
     const desktop = window.matchMedia('(min-width: 769px)')
 
     function schedule() {
-      if (!request) request = requestAnimationFrame(update)
+      if (!heroCompleted && !request) request = requestAnimationFrame(update)
     }
 
     function update() {
       request = 0
       const position = scrollport.getBoundingClientRect().top - track.getBoundingClientRect().top
-      const progress = Math.max(0, Math.min(1, position / Math.max(1, distance)))
+      const progress = Math.max(furthestProgress, Math.min(1, position / Math.max(1, distance)))
+      furthestProgress = progress
       const zoom = 1 + Math.sin(progress * Math.PI) * 0.018
       const planOpacity = easeBetween(progress, 0.025, 0.065) * (1 - easeBetween(progress, 0.195, 0.25))
       const blueprintOpacity = 1 - easeBetween(progress, 0.04, 0.135)
@@ -100,10 +107,9 @@ export default function HeroStory() {
       viewport.style.setProperty('--hero-render-edge', `${renderReveal * 124}%`)
       viewport.style.setProperty('--hero-zoom', zoom)
 
-      const atEnd = progress === 1
-      if (atEnd !== final) {
-        final = atEnd
-        setRevealed(atEnd)
+      if (progress === 1) {
+        heroCompleted = true
+        setRevealed(true)
       }
     }
 
@@ -116,7 +122,6 @@ export default function HeroStory() {
     observer.observe(track)
     observer.observe(viewport)
     scrollport.addEventListener('scroll', schedule, { passive: true })
-    setRevealed(false)
     schedule()
 
     return () => {
@@ -137,28 +142,28 @@ export default function HeroStory() {
     <div ref={stage} className="hero">
       <div className="hero-visual" aria-hidden="true">
         {!isStatic && <>
-          <img className="hero-frame hero-frame-blueprint" src={`${mediaPath}/blueprint.jpg`} alt="" onError={() => setMediaUnavailable(true)} />
+          <img className="hero-frame hero-frame-blueprint" src={blueprint} alt="" onError={() => setMediaUnavailable(true)} />
           {constructionStages.map(({ file, rise }, index) => <img
             key={file}
             ref={(image) => { stageImages.current[index] = image }}
             className={`hero-frame hero-frame-stage${rise ? ' hero-frame-rise' : ''}`}
-            src={`${mediaPath}/${file}`}
+            src={settings.images[file.replace('.jpg', '')] || mediaPath + '/' + file}
             alt=""
             onError={() => setMediaUnavailable(true)}
           />)}
-          <div className="hero-plan" ref={plan} style={{ width: planCrop.width, height: planCrop.height, backgroundPosition: `-${planCrop.x}px -${planCrop.y}px` }} />
+          <div className="hero-plan" ref={plan} style={{ width: planCrop.width, height: planCrop.height, backgroundImage: 'url(' + blueprint + ')', backgroundPosition: `-${planCrop.x}px -${planCrop.y}px` }} />
         </>}
-        <img className="hero-frame hero-frame-final" src={`${mediaPath}/final-enhanced.jpg`} alt="" />
+        <img className="hero-frame hero-frame-final" src={settings.images.heroFinal || mediaPath + '/final-enhanced.jpg'} alt="" />
       </div>
       <div className="hero-shade" aria-hidden="true" />
       <div className="wrap hero-inner" id="hero-content">
-        <p className="hero-company hero-support">WE BUILD YOUR DREAMS</p>
+        <p className="hero-company hero-support">{settings.hero?.tagline ?? 'WE BUILD YOUR DREAMS'}</p>
         <h1 id="hero-title" aria-label={headline.join(' ')}>
           {headline.map((line, index) => <span key={line} className="hero-line" aria-hidden="true">
             {[...line].map((character, offset) => <span key={offset} className="hero-letter" style={{ '--letter-delay': `${(index === 0 ? 85 : 520) + offset * 21}ms` }}>{character}</span>)}
           </span>)}
         </h1>
-        <p className="hero-support">Explore our construction, real estate development and architectural design portfolio in Pakistan.</p>
+        <p className="hero-support">{settings.hero?.description ?? 'Explore our construction, real estate development and architectural design portfolio in Pakistan.'}</p>
         <div className="actions hero-actions">
           <ButtonLink to="/properties">Explore Properties <ArrowRight size={17} /></ButtonLink>
           <ButtonLink to="/about#leadership" variant="outline">A Message from the CEO</ButtonLink>

@@ -1,10 +1,12 @@
+import { useContent } from '../content'
 import { useParams } from 'react-router-dom'
 import { useSEO } from '../utils/useSEO'
-import { guides } from '../data/insights'
 import { PageHero, Breadcrumbs, Asset, ButtonLink } from '../components/ui'
 import NotFound from './NotFound'
 export default function InsightDetail() {
-  const g = guides.find((x) => x.slug === useParams().slug)
+  const { insights: guides } = useContent()
+  const { slug } = useParams()
+  const g = guides.find((x) => x.slug === slug)
   useSEO(g?.title, g?.text)
   if (!g) return <NotFound />
   return <>

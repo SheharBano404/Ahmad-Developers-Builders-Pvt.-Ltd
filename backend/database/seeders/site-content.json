@@ -1,0 +1,508 @@
+{
+  "projects": [
+    {
+      "name": "Regal City Development",
+      "tag": "Town development",
+      "location": "Lahore-Faisalabad By-pass Road, Sheikhupura",
+      "image": "",
+      "short": "Development works in Regal City Sheikhupura, on the Lahore-Faisalabad By-pass Road.",
+      "description": "In October 2021 ADB started development work in Regal City Sheikhupura after the official management handed over development activities to ADB. Per the company profile, the maximum development work of Regal City has been completed under ADB.",
+      "details": [
+        "Started: October 2021",
+        "Location: Regal City, Lahore-Faisalabad By-pass Road, Sheikhupura"
+      ],
+      "slug": "regal-city-development",
+      "images": [],
+      "position": 0,
+      "published": true
+    },
+    {
+      "name": "ADB Heights",
+      "tag": "Multizone Complex",
+      "image": "/adb/heights.jpg",
+      "short": "An international-standard multizone complex with commercial offices and apartments.",
+      "description": "A multizone complex including commercial offices, single, double and three-bed apartments, male and female fitness gyms and a rooftop restaurant under a multinational restaurant brand, with fire alarms and emergency exits.",
+      "details": [
+        "Type A: 1442 sq ft, 4-bed luxury apartment",
+        "Type B: 1087 sq ft, 3-bed luxury apartment",
+        "Type C: 967 sq ft, 2-bed luxury apartment",
+        "Balcony, drawing, dining, kitchen, powder room",
+        "Lifts, parking, fitness gym, kids play area"
+      ],
+      "slug": "adb-heights",
+      "images": [],
+      "position": 1,
+      "published": true
+    },
+    {
+      "name": "Kanal ADB Villa",
+      "tag": "Villa",
+      "image": "",
+      "short": "1 kanal villas shown with 3D elevations and grey-structure progress.",
+      "description": "Kanal villa designs presented with 3D elevations alongside grey-structure construction progress.",
+      "details": [
+        "Further details to be confirmed by ADB"
+      ],
+      "slug": "kanal-adb-villa",
+      "images": [],
+      "position": 2,
+      "published": true
+    },
+    {
+      "name": "2 Kanal ADB Royal Classic Villa",
+      "tag": "Villa",
+      "image": "",
+      "short": "Fully furnished classic villas on 3-side corner plots.",
+      "description": "ADB Royal Villas are fully furnished, on 3-side corner plots, with a double-height entrance and double-height staircase in a classic design. The aim is international-standard luxury villas in Regal City and across Pakistan.",
+      "details": [
+        "Fully furnished",
+        "3-side corner plots",
+        "Double-height entrance and staircase"
+      ],
+      "slug": "2-kanal-adb-royal-classic-villa",
+      "images": [],
+      "position": 3,
+      "published": true
+    },
+    {
+      "name": "ADB 100 Homes",
+      "tag": "Residential programme",
+      "location": "Regal City, Sheikhupura",
+      "image": "",
+      "short": "A mega project of 100 homes in Regal City Sheikhupura.",
+      "description": "ADB is constructing 100 homes in Regal City Sheikhupura. Some grey-structure homes have been completed.",
+      "details": [
+        "100 homes, Regal City Sheikhupura",
+        "Grey-structure homes completed",
+        "Warranty and pricing: confirm with ADB"
+      ],
+      "slug": "adb-100-homes",
+      "images": [],
+      "position": 4,
+      "published": true
+    }
+  ],
+  "properties": [
+    {
+      "ref": "ADB-H-A01",
+      "name": "ADB Heights, Type A Apartment",
+      "location": "Regal City, Sheikhupura",
+      "category": "Apartment",
+      "featured": true,
+      "status": "Available",
+      "description": "Four-bed luxury apartment in the ADB Heights multizone complex. (Sample listing: replace with confirmed details.)",
+      "slug": "adb-heights-type-a",
+      "project": "adb-heights",
+      "price_pkr": 25000000,
+      "is_sample": true,
+      "specs": [
+        {
+          "label": "Total area",
+          "value": "1442 sq ft"
+        },
+        {
+          "label": "Bedrooms",
+          "value": "4, each with attached bath"
+        },
+        {
+          "label": "Includes",
+          "value": "Balcony, drawing, dining, kitchen, powder room"
+        }
+      ],
+      "images": [
+        {
+          "path": "/adb/heights.jpg",
+          "caption": ""
+        }
+      ],
+      "videos": [],
+      "position": 0,
+      "published": true
+    },
+    {
+      "ref": "ADB-H-B01",
+      "name": "ADB Heights, Type B Apartment",
+      "location": "Regal City, Sheikhupura",
+      "category": "Apartment",
+      "featured": true,
+      "status": "Available",
+      "description": "Three-bed luxury apartment in ADB Heights. (Sample listing: replace with confirmed details.)",
+      "slug": "adb-heights-type-b",
+      "project": "adb-heights",
+      "price_pkr": 19000000,
+      "is_sample": true,
+      "specs": [
+        {
+          "label": "Total area",
+          "value": "1087 sq ft"
+        },
+        {
+          "label": "Bedrooms",
+          "value": "3, each with attached bath"
+        },
+        {
+          "label": "Includes",
+          "value": "Balcony, drawing, dining, kitchen, powder room"
+        }
+      ],
+      "images": [
+        {
+          "path": "/adb/heights.jpg",
+          "caption": ""
+        }
+      ],
+      "videos": [],
+      "position": 1,
+      "published": true
+    },
+    {
+      "ref": "ADB-H-C01",
+      "name": "ADB Heights, Type C Apartment",
+      "location": "Regal City, Sheikhupura",
+      "category": "Apartment",
+      "featured": true,
+      "status": "Available",
+      "description": "Two-bed luxury apartment in ADB Heights. (Sample listing: replace with confirmed details.)",
+      "slug": "adb-heights-type-c",
+      "project": "adb-heights",
+      "price_pkr": 16000000,
+      "is_sample": true,
+      "specs": [
+        {
+          "label": "Total area",
+          "value": "967 sq ft"
+        },
+        {
+          "label": "Bedrooms",
+          "value": "2, each with attached bath"
+        },
+        {
+          "label": "Includes",
+          "value": "Balcony, drawing, dining, kitchen, powder room"
+        }
+      ],
+      "images": [
+        {
+          "path": "/adb/heights.jpg",
+          "caption": ""
+        }
+      ],
+      "videos": [],
+      "position": 2,
+      "published": true
+    }
+  ],
+  "services": [
+    {
+      "slug": "town-planner",
+      "title": "Town Planner",
+      "description": "Planning of residential and commercial communities.",
+      "position": 0,
+      "published": true
+    },
+    {
+      "slug": "town-developers",
+      "title": "Town Developers",
+      "description": "Development of roads, infrastructure and community works.",
+      "position": 1,
+      "published": true
+    },
+    {
+      "slug": "consultant",
+      "title": "Consultant",
+      "description": "Property and construction consultancy.",
+      "position": 2,
+      "published": true
+    },
+    {
+      "slug": "construction",
+      "title": "Construction",
+      "description": "Residential and commercial construction.",
+      "position": 3,
+      "published": true
+    },
+    {
+      "slug": "real-estate",
+      "title": "Real Estate",
+      "description": "Plots, houses, villas, commercial shops, heights and apartments.",
+      "position": 4,
+      "published": true
+    },
+    {
+      "slug": "architect-2d-3d-designing",
+      "title": "Architect 2D / 3D Designing",
+      "description": "Plans, 3D images and renders with technical support.",
+      "position": 5,
+      "published": true
+    },
+    {
+      "slug": "interior-exterior-designing",
+      "title": "Interior & Exterior Designing",
+      "description": "Making the best possible use of available space.",
+      "position": 6,
+      "published": true
+    },
+    {
+      "slug": "finishing-furnishing",
+      "title": "Finishing & Furnishing",
+      "description": "Finishing and furnishing to complete the home.",
+      "position": 7,
+      "published": true
+    }
+  ],
+  "team": [
+    {
+      "name": "M Shahid Ilyas",
+      "role": "General Manager",
+      "photo": "/adb/team-1.jpg",
+      "slug": "team-1",
+      "position": 0,
+      "visible": true
+    },
+    {
+      "name": "M Bilawal Khan",
+      "role": "Operational Manager",
+      "photo": "/adb/team-2.jpg",
+      "slug": "team-2",
+      "position": 1,
+      "visible": true
+    },
+    {
+      "name": "Waleed Zafar",
+      "role": "GM Finance",
+      "photo": "/adb/team-3.jpg",
+      "slug": "team-3",
+      "position": 2,
+      "visible": true
+    },
+    {
+      "name": "M Azhar Hanif",
+      "role": "Sales Manager",
+      "photo": "/adb/team-4.jpg",
+      "slug": "team-4",
+      "position": 3,
+      "visible": true
+    },
+    {
+      "name": "M Kaleem",
+      "role": "Accounts Manager",
+      "photo": "/adb/team-5.jpg",
+      "slug": "team-5",
+      "position": 4,
+      "visible": true
+    },
+    {
+      "name": "Aftab Ahmad",
+      "role": "Senior Architect",
+      "photo": "/adb/team-6.jpg",
+      "slug": "team-6",
+      "position": 5,
+      "visible": true
+    },
+    {
+      "name": "Muhammad Rahim",
+      "role": "Architectural Engineer",
+      "photo": "/adb/team-7.jpg",
+      "slug": "team-7",
+      "position": 6,
+      "visible": true
+    },
+    {
+      "name": "Danial Rasheed",
+      "role": "Assistant Architect",
+      "photo": "/adb/team-8.jpg",
+      "slug": "team-8",
+      "position": 7,
+      "visible": true
+    },
+    {
+      "name": "Ali Raza",
+      "role": "3D Designer",
+      "photo": "/adb/team-9.jpg",
+      "slug": "team-9",
+      "position": 8,
+      "visible": true
+    },
+    {
+      "name": "Michael George",
+      "role": "Town Planner",
+      "photo": "/adb/team-10.jpg",
+      "slug": "team-10",
+      "position": 9,
+      "visible": true
+    },
+    {
+      "name": "Mohsin Raza Abdi",
+      "role": "Project Manager",
+      "photo": "/adb/team-11.jpg",
+      "slug": "team-11",
+      "position": 10,
+      "visible": true
+    },
+    {
+      "name": "Malik Hassan Raza",
+      "role": "Construction Manager",
+      "photo": "/adb/team-12.jpg",
+      "slug": "team-12",
+      "position": 11,
+      "visible": true
+    },
+    {
+      "name": "Mujahid Rasheed",
+      "role": "Site Supervisor",
+      "photo": "/adb/team-13.jpg",
+      "slug": "team-13",
+      "position": 12,
+      "visible": true
+    },
+    {
+      "name": "Awais Shahid",
+      "role": "IT and Social Media Handler",
+      "photo": "/adb/team-14.jpg",
+      "slug": "team-14",
+      "position": 13,
+      "visible": true
+    },
+    {
+      "name": "Kashif Awan",
+      "role": "Senior Sales Officer",
+      "photo": "/adb/team-15.jpg",
+      "slug": "team-15",
+      "position": 14,
+      "visible": true
+    },
+    {
+      "name": "Qamar Hameed",
+      "role": "Sales Officer",
+      "photo": "/adb/team-16.jpg",
+      "slug": "team-16",
+      "position": 15,
+      "visible": true
+    },
+    {
+      "name": "Syed Usman Shah",
+      "role": "Sales Officer",
+      "photo": "/adb/team-17.jpg",
+      "slug": "team-17",
+      "position": 16,
+      "visible": true
+    },
+    {
+      "name": "Sheikh Furqan Shahid",
+      "role": "Sales Officer",
+      "photo": "/adb/team-18.jpg",
+      "slug": "team-18",
+      "position": 17,
+      "visible": true
+    }
+  ],
+  "insights": [
+    {
+      "slug": "exploring-the-adb-portfolio",
+      "title": "Exploring the ADB portfolio",
+      "category": "Projects",
+      "image": "",
+      "text": "The ADB Company Profile documents development work at Regal City and illustrates residential and mixed-use concepts. The project pages identify the source of each image and distinguish photographs from architectural designs. Contact ADB to confirm current details.",
+      "position": 0,
+      "published": true
+    },
+    {
+      "slug": "reading-a-property-gallery",
+      "title": "Reading a property gallery",
+      "category": "Property guide",
+      "image": "",
+      "text": "Design elevations illustrate a proposal. Construction photos show a particular stage of work. Check the caption and ask for approved, current media for the exact property you are considering.",
+      "position": 1,
+      "published": true
+    }
+  ],
+  "ceo": {
+    "name": "M Ahmad Raza",
+    "title": "Founder",
+    "photo": "",
+    "gallery": [],
+    "message": [
+      "From the day of establishment, our goal is always “100% Customer Satisfaction”, and as a reliable partner for construction, we are providing the best facilities in construction.",
+      "ADB gets the perspective of customers and takes a step closer, to support bigger dreams and higher value of customers.",
+      "I say proudly that we are found as a preferred and competitive company by our clients, and the responsibility of this is so important for our company. I would like to thank all of them again."
+    ],
+    "teaser": "{name}’s message emphasizes understanding clients’ needs and being a reliable construction partner."
+  },
+  "settings": {
+    "company": {
+      "name": "Ahmad Developers & Builders Pvt. Ltd.",
+      "short": "ADB",
+      "licence": "4468295",
+      "email": "info@ahmad-builders.com",
+      "website": "ahmad-builders.com",
+      "address": "Offices 2 & 3, Regal City, Lahore–Faisalabad Bypass Road, Sheikhupura, Punjab 39350, Pakistan",
+      "phone": "+92 325 0025000",
+      "instagram": "https://www.instagram.com/ahmad_developers/",
+      "facebook": ""
+    },
+    "whatsapp": "923250025000",
+    "intro": "Ahmad Developers & Builders is a construction and real estate development company. Its portfolio includes development work at Regal City in Sheikhupura, alongside residential, commercial and architectural design projects.",
+    "vision": "To be the leading brand in construction, also recognized for quality and innovation.",
+    "mission": "To deliver safe, sustainable, high-quality projects and services which uphold our core values and the ADB construction legacy.",
+    "coreValuesIntro": "Quality, innovation, disciplined construction and client satisfaction.",
+    "coreValues": [
+      {
+        "title": "Quality & innovation",
+        "text": "Recognized for quality and innovation in construction."
+      },
+      {
+        "title": "Discipline",
+        "text": "Discipline is the most important thing ADB follows in construction."
+      },
+      {
+        "title": "Customer satisfaction",
+        "text": "Our goal is always 100% customer satisfaction."
+      }
+    ],
+    "approach": [
+      {
+        "title": "Planning",
+        "text": "Town planning and development services help define how a site can be used."
+      },
+      {
+        "title": "Design",
+        "text": "Architectural plans and 3D elevations communicate the proposed design."
+      },
+      {
+        "title": "Delivery",
+        "text": "Construction, finishing and furnishing are part of the company’s service offering."
+      }
+    ],
+    "companyHistory": "ADB started development work at Regal City, Sheikhupura, in October 2021. Its services include planning, architecture, construction and finishing.",
+    "teamIntro": "Coming together is a beginning. Keeping together is progress. Working together is success.",
+    "workingHours": [
+      "Sat–Thu · 8 am–8 pm",
+      "Fri · Closed"
+    ],
+    "footerTagline": "Construction, development and real estate in Pakistan.",
+    "facebookFallback": "https://www.facebook.com/search/pages/?q=Ahmad%20Developers%20Sheikhupura",
+    "images": {
+      "office": "/adb/office.jpg",
+      "contact": "/adb/contact-district.jpg",
+      "footer": "/adb/footer-neighborhood.jpg",
+      "brand": "/adb/adb-mark.png",
+      "tourPoster": "/adb/approach-tour-poster.jpg",
+      "introLogo": "/adb/hero-frames/intro-logo.png",
+      "blueprint": "/adb/hero-frames/blueprint.jpg",
+      "heroFinal": "/adb/hero-frames/final-enhanced.jpg",
+      "foundation": "/adb/hero-frames/foundation.jpg",
+      "ground-floor": "/adb/hero-frames/ground-floor.jpg",
+      "structural-frame": "/adb/hero-frames/structural-frame.jpg",
+      "exterior-shell": "/adb/hero-frames/exterior-shell.jpg",
+      "architectural-model": "/adb/hero-frames/architectural-model.jpg"
+    },
+    "hero": {
+      "headline": [
+        "Developing places",
+        "Building for the future"
+      ],
+      "tagline": "WE BUILD YOUR DREAMS",
+      "description": "Explore our construction, real estate development and architectural design portfolio in Pakistan."
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "heights": {
+    "cover": "/adb/property-media/adb-heights-exterior.webp",
+    "images": [
+      {
+        "path": "/adb/property-media/adb-heights-balcony.webp",
+        "caption": "Balcony rendering"
+      },
+      {
+        "path": "/adb/property-media/adb-heights-parking.webp",
+        "caption": "Parking rendering"
+      }
+    ]
+  },
+  "homes": [
+    {
+      "slug": "adb-home-01",
+      "ref": "ADB-HOME-01",
+      "name": "ADB Home 01",
+      "position": 0,
+      "featured": true,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-01.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-02",
+      "ref": "ADB-HOME-02",
+      "name": "ADB Home 02",
+      "position": 1,
+      "featured": true,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-02.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-03",
+      "ref": "ADB-HOME-03",
+      "name": "ADB Home 03",
+      "position": 2,
+      "featured": true,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-03.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-04",
+      "ref": "ADB-HOME-04",
+      "name": "ADB Home 04",
+      "position": 3,
+      "featured": false,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-04.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-05",
+      "ref": "ADB-HOME-05",
+      "name": "ADB Home 05",
+      "position": 4,
+      "featured": false,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-05.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-06",
+      "ref": "ADB-HOME-06",
+      "name": "ADB Home 06",
+      "position": 5,
+      "featured": false,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-06.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-07",
+      "ref": "ADB-HOME-07",
+      "name": "ADB Home 07",
+      "position": 6,
+      "featured": false,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-07.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-08",
+      "ref": "ADB-HOME-08",
+      "name": "ADB Home 08",
+      "position": 7,
+      "featured": false,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-08.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-09",
+      "ref": "ADB-HOME-09",
+      "name": "ADB Home 09",
+      "position": 8,
+      "featured": false,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-09.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-10",
+      "ref": "ADB-HOME-10",
+      "name": "ADB Home 10",
+      "position": 9,
+      "featured": false,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-10.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    },
+    {
+      "slug": "adb-home-11",
+      "ref": "ADB-HOME-11",
+      "name": "ADB Home 11",
+      "position": 10,
+      "featured": false,
+      "images": [
+        {
+          "path": "/adb/property-media/adb-home-11.webp",
+          "caption": "Daytime exterior"
+        }
+      ]
+    }
+  ]
+}

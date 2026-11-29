@@ -1,9 +1,24 @@
-// Returns {type:'youtube'|'vimeo'|'mp4', id|src, thumb} or null if unsupported.
-export function parseVideo(url = '') {
-  let m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)
-  if (m) return { type: 'youtube', id: m[1], thumb: `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` }
-  m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/)
-  if (m) return { type: 'vimeo', id: m[1], thumb: '' }
-  if (/\.(mp4|webm)(\?.*)?$/i.test(url)) return { type: 'mp4', src: url, thumb: '' }
+// Returns {type:'youtube'|'vimeo'|'mp4', id|src, thumb} or null.
+export function parseVideo(value = '') {
+  let url
+  try { url = new URL(value) } catch { return null }
+  if (url.protocol !== 'https:' || url.username || url.password) return null
+
+  const host = url.hostname
+  const path = url.pathname
+  let id
+  if (['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(host)) {
+    id = path === '/watch' ? url.searchParams.get('v') : path.match(/^\/(?:embed|shorts)\/([\w-]+)\/?$/)?.[1]
+  } else if (host === 'youtu.be') {
+    id = path.match(/^\/([\w-]+)\/?$/)?.[1]
+  }
+  if (id && /^[\w-]{11}$/.test(id)) {
+    return { type: 'youtube', id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' }
+  }
+  if (['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(host)) {
+    id = path.match(/^\/(?:video\/)?(\d+)\/?$/)?.[1]
+    if (id) return { type: 'vimeo', id, thumb: '' }
+  }
+  if (/\.(mp4|webm)$/i.test(path)) return { type: 'mp4', src: url.href, thumb: '' }
   return null
 }

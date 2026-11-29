@@ -1,14 +1,14 @@
+import { useContent } from '../content'
 import { useState, useMemo } from 'react'
 import { Search } from 'lucide-react'
 import { useSEO } from '../utils/useSEO'
-import { properties } from '../data/properties'
-import { projects } from '../data/projects'
 import { PageHero, Breadcrumbs, EmptyState } from '../components/ui'
 import { PropertyCard } from '../components/Cards'
 import { useCurrency, CURRENCIES } from '../utils/currency'
 const init = { text: '', category: '', project: '', location: '' }
 const PAGE = 6
 export default function Properties() {
+  const { properties, projects } = useContent()
   useSEO('Properties', 'Explore ADB properties: apartments, villas, houses and plots.')
   const { currency, setCurrency } = useCurrency()
   const [draft, setDraft] = useState(init), [f, setF] = useState(init), [sort, setSort] = useState('featured'), [page, setPage] = useState(1)
@@ -17,11 +17,13 @@ export default function Properties() {
     const q = f.text.trim().toLowerCase()
     const r = properties.filter((p) => (!q || `${p.name} ${p.location} ${p.category} ${p.ref}`.toLowerCase().includes(q)) &&
       (!f.category || p.category === f.category) && (!f.project || p.projectId === f.project) && (!f.location || p.location === f.location))
-    return sort === 'name' ? [...r].sort((a, b) => a.name.localeCompare(b.name)) : sort === 'price' ? [...r].sort((a, b) => a.pricePKR - b.pricePKR) : r
-  }, [f, sort])
+    if (sort === 'name') return r.sort((a, b) => a.name.localeCompare(b.name))
+    if (sort === 'price') return r.sort((a, b) => (a.pricePKR || Infinity) - (b.pricePKR || Infinity))
+    return r
+  }, [f, sort, properties])
   const pages = Math.max(1, Math.ceil(list.length / PAGE)), up = (k) => (e) => setDraft({ ...draft, [k]: e.target.value })
   return <>
-    <PageHero label="Property collection" title="Explore Properties" text="Browse properties and use See Pricing to view the price in your preferred currency."><Breadcrumbs items={[['Properties']]} /></PageHero>
+    <PageHero label="Property collection" title="Explore Properties" text="Browse properties and enquire about pricing and availability."><Breadcrumbs items={[['Properties']]} /></PageHero>
     <div className="wrap section catalogue">
       <form className="catalogue-form" onSubmit={(e) => { e.preventDefault(); setF(draft); setPage(1) }}>
         <div className="filter-grid">
