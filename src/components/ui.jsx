@@ -14,11 +14,11 @@ export const SectionHeading = ({ label, title, text, action }) => (
   <div className="section-head"><div>{label && <span className="eyebrow">{label}</span>}<h2>{title}</h2>{text && <p>{text}</p>}</div>{action}</div>)
 // Image with the original "Image pending" placeholder when no file is set or the file fails to load.
 import { useState } from 'react'
-export function Asset({ src, fallback, alt = '', className = '', fit, eager }) {
+export function Asset({ src, fallback, alt = '', className = '', fit, eager, onLoad }) {
   const [failedSources, setFailedSources] = useState([])
   const image = [src, fallback].find((path) => path && !failedSources.includes(path))
   if (!image) return <span className={`preview-image ${className}`} role="img" aria-label="Image pending"><small>Image pending</small></span>
-  return <img className={`asset-img ${fit === 'contain' ? 'contain' : 'cover'} ${className}`} src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} onError={() => setFailedSources((sources) => [...sources, image])} />
+  return <img className={`asset-img ${fit === 'contain' ? 'contain' : 'cover'} ${className}`} src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} onLoad={onLoad} onError={() => setFailedSources((sources) => [...sources, image])} />
 }
 export const Breadcrumbs = ({ items }) => (
   <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>

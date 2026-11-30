@@ -23,7 +23,7 @@ export default function PropertyDetail() {
     <div className="wrap section compact">
       {p.isSample && <p className="notice">Sample listing for demonstration. Replace with confirmed property details.</p>}
       <div className="detail-layout property-detail-layout">
-        <div className="detail-gallery"><PhotoGallery images={p.images} captions={p.imageCaptions} name={p.name} fit="contain" /></div>
+        <div className="detail-gallery"><PhotoGallery key={p.id} images={p.images} captions={p.imageCaptions} name={p.name} /></div>
         <aside className="detail-sidebar"><div className="contact-panel"><span className="eyebrow">Property enquiry</span><h2>{p.name}</h2>
           <p><MapPin size={16} /> {p.location}</p><p><Building2 size={16} /> {p.category}</p>
           <PricingButton property={p} />

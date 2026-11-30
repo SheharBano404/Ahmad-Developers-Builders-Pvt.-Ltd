@@ -1,0 +1,69 @@
+{
+  "projects": {
+    "regal-city-development": {
+      "cover": "/adb/portfolio/regal-city-entrance.webp",
+      "gallery": [
+        {
+          "path": "/adb/portfolio/regal-city-roundabout.webp",
+          "caption": "Aerial view of the roundabout and connecting roads"
+        },
+        {
+          "path": "/adb/portfolio/regal-city-boulevard.webp",
+          "caption": "Aerial view along the landscaped boulevard"
+        },
+        {
+          "path": "/adb/portfolio/regal-city-park.webp",
+          "caption": "Aerial view of the landscaped park"
+        }
+      ]
+    },
+    "adb-100-homes": {
+      "cover": "/adb/portfolio/adb-homes-boulevard.webp",
+      "gallery": [
+        {
+          "path": "/adb/portfolio/adb-homes-neighborhood.webp",
+          "caption": "Aerial view of the surrounding neighborhood"
+        }
+      ]
+    },
+    "kanal-adb-villa": {
+      "cover": "/adb/portfolio/one-kanal-villa-elevation.webp",
+      "gallery": [
+        {
+          "path": "/adb/portfolio/one-kanal-villa-elevation.webp",
+          "caption": "3D elevation showing the entrance and driveway"
+        },
+        {
+          "path": "/adb/portfolio/one-kanal-villa-front.webp",
+          "caption": "3D elevation showing the facade and front boundary from street level"
+        }
+      ]
+    },
+    "2-kanal-adb-royal-classic-villa": {
+      "cover": "/adb/portfolio/royal-classic-villa.webp",
+      "gallery": [
+        {
+          "path": "/adb/portfolio/royal-classic-villa-exterior.webp",
+          "caption": "Additional exterior supplied for the 2 Kanal project"
+        },
+        {
+          "path": "/adb/portfolio/royal-classic-villa-street.webp",
+          "caption": "Wide street view of the villa frontage"
+        },
+        {
+          "path": "/adb/portfolio/royal-classic-villa-corner.webp",
+          "caption": "Corner view of the villa and boundary landscaping"
+        },
+        {
+          "path": "/adb/portfolio/royal-classic-villa-balcony.webp",
+          "caption": "Close view of the arched balcony and planting"
+        }
+      ]
+    }
+  },
+  "insights": {
+    "exploring-the-adb-portfolio": "/adb/portfolio/insight-adb-portfolio.webp",
+    "reading-a-property-gallery": "/adb/portfolio/insight-property-gallery.webp"
+  },
+  "founder": "/adb/portfolio/m-ahmad-raza.webp"
+}
