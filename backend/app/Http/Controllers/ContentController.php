@@ -126,7 +126,11 @@ class ContentController extends Controller
                 'imageCaptions' => array_column($gallery, 'caption', 'path'),
             ],
             $record instanceof Service => [$record->title, $record->description, ContentUrl::image($record->image)],
-            $record instanceof Insight => [...$record->only(['slug', 'title', 'category', 'text']), 'image' => ContentUrl::image($record->image)],
+            $record instanceof Insight => [
+                ...$record->only(['slug', 'title', 'category', 'text']),
+                'image' => ContentUrl::image($record->image),
+                'gallery' => $this->gallery($record->gallery ?? []),
+            ],
             $record instanceof TeamMember => [...$record->only(['slug', 'name', 'role', 'caption']), 'photo' => ContentUrl::image($record->photo)],
         };
     }

@@ -24,7 +24,8 @@ class InsightResource extends ContentResource
         return $schema->components([
             static::text('slug')->alphaDash()->unique(ignoreRecord: true),
             static::text('title'), static::text('category'), static::area('text')->label('Article'),
-            ImageUpload::field('image'), static::position(), Toggle::make('published'),
+            ImageUpload::field('image')->label('Cover image'), static::gallery('gallery'),
+            static::position(), Toggle::make('published'),
         ]);
     }
 

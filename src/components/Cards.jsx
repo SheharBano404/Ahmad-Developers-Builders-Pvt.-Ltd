@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 import { MapPin, ArrowUpRight } from 'lucide-react'
 import { Asset, ButtonLink } from './ui'
 import PricingButton from './Pricing'
+
 export const PropertyCard = ({ p }) => (
   <article className="property-card">
-    <Asset src={p.images[0]} alt={p.name} />
+    <Asset src={p.images[0]} alt={p.name} className="card-photo" />
     <div className="property-shade" />
     <div className="card-badges">{p.isSample && <span>Sample listing</span>}<span>{p.category} · Ref {p.ref}</span></div>
     <div className="property-copy">
@@ -15,7 +16,7 @@ export const PropertyCard = ({ p }) => (
   </article>)
 export const ProjectCard = ({ p }) => (
   <Link className="project-card" to={`/projects/${p.id}`}>
-    <Asset src={p.image || p.images[0]} alt={p.name} fit="contain" />
+    <Asset src={p.image || p.images[0]} alt={p.name} className="card-photo" />
     <div className="property-shade" />
     <div className="project-card-copy"><span>{p.tag}</span><h3>{p.name}</h3></div>
     <span className="project-arrow" aria-hidden="true"><ArrowUpRight size={19} /></span>

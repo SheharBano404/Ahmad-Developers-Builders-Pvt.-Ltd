@@ -39,6 +39,8 @@ class SiteContentSeeder extends Seeder
             CeoProfile::firstOrCreate(['key' => 'founder'], $content['ceo']);
             SiteSetting::firstOrCreate(['key' => 'website'], ['content' => $content['settings']]);
             (new WebsiteMediaSeeder)->run();
+            (new PortfolioPhotographySeeder)->run();
+            (new InsightGallerySeeder)->run();
         });
     }
 }

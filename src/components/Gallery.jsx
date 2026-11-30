@@ -3,26 +3,99 @@ import { ChevronLeft, ChevronRight, Expand, Play } from 'lucide-react'
 import Modal from './Modal'
 import { Asset, EmptyState } from './ui'
 import { parseVideo } from '../utils/video'
-export function PhotoGallery({ images, name, fit, captions = {} }) {
-  const [i, setI] = useState(0), [open, setOpen] = useState(false), sx = useRef(null)
+export function PhotoGallery({ images, name, captions = {}, variant = 'circular' }) {
+  const [{ index, previous }, setSelection] = useState({ index: 0, previous: null })
+  const [open, setOpen] = useState(false)
+  const touchStart = useRef(null)
   const n = images.length
   if (!n) return <EmptyState title="Photography pending" text="ADB will supply approved photographs for this gallery." />
-  const move = (d) => setI((x) => (x + d + n) % n)
-  const arrows = n > 1 && <>
-    <button type="button" className="gallery-arrow previous" onClick={() => move(-1)} aria-label="Previous image"><ChevronLeft /></button>
-    <button type="button" className="gallery-arrow next" onClick={() => move(1)} aria-label="Next image"><ChevronRight /></button></>
+  const i = Math.min(index, n - 1)
+  const alt = (position) => `${name}, image ${position + 1}`
+  const select = (positionFor) => setSelection((current) => {
+    const from = Math.min(current.index, n - 1)
+    const to = positionFor(from)
+    return from === to ? current : { index: to, previous: variant === 'circular' ? from : null }
+  })
+  const move = (step) => select((from) => (from + step + n) % n)
+  const arrow = (step) => n > 1 && <button type="button"
+    className={`gallery-arrow ${step < 0 ? 'previous' : 'next'}`}
+    onClick={() => move(step)} aria-label={step < 0 ? 'Previous image' : 'Next image'}>
+    {step < 0 ? <ChevronLeft /> : <ChevronRight />}
+  </button>
+  const expand = <button type="button" className="gallery-expand" onClick={() => setOpen(true)} aria-label="Open full-screen image"><Expand size={18} /></button>
+  const onKeyDown = (event) => {
+    if (n < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+    event.preventDefault()
+    event.stopPropagation()
+    if (event.target.closest('.perspective-slide')) event.currentTarget.focus()
+    move(event.key === 'ArrowLeft' ? -1 : 1)
+  }
+  const swipe = {
+    onTouchStart: (event) => { touchStart.current = event.touches[0].clientX },
+    onTouchEnd: (event) => {
+      const start = touchStart.current
+      touchStart.current = null
+      if (start === null) return
+      const delta = event.changedTouches[0].clientX - start
+      if (n > 1 && Math.abs(delta) > 48) move(delta < 0 ? 1 : -1)
+    },
+    onTouchCancel: () => { touchStart.current = null },
+  }
+
   return (
-    <div className="photo-gallery"><figure>
-      <div className="gallery-stage" onTouchStart={(e) => { sx.current = e.touches[0].clientX }}
-        onTouchEnd={(e) => { const x = e.changedTouches[0].clientX; if (sx.current !== null && Math.abs(sx.current - x) > 48) move(sx.current > x ? 1 : -1); sx.current = null }}>
-        <Asset src={images[i]} alt={`${name}, image ${i + 1}`} fit={fit} eager />{arrows}
-        <button type="button" className="gallery-expand" onClick={() => setOpen(true)} aria-label="Open full-screen image"><Expand size={18} /></button>
-      </div>{captions[images[i]] && <figcaption>{captions[images[i]]}</figcaption>}</figure>
-      {n > 1 && <div className="thumbnails" aria-label="Select gallery image">{images.map((s, k) =>
-        <button key={s + k} type="button" aria-pressed={i === k} aria-label={`View image ${k + 1}`} onClick={() => setI(k)}><Asset src={s} fit={fit} /></button>)}</div>}
-      <Modal title={`Photo gallery · ${i + 1} / ${n}`} open={open} onClose={() => setOpen(false)} className="lightbox"
-        onKeyDown={(e) => { if (n > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); move(e.key === 'ArrowLeft' ? -1 : 1) } }}>
-        <div className="lightbox-image"><Asset src={images[i]} alt={`${name}, image ${i + 1}`} fit="contain" />{arrows}</div>
+    <div className={`photo-gallery gallery-${variant}`} role="region" aria-label={`${name} photo gallery`}
+      tabIndex={variant === 'perspective' ? -1 : undefined} onKeyDown={onKeyDown}>
+      {variant === 'perspective' ? <>
+        <div className="perspective-stage" {...swipe}>
+          {images.map((src, position) => {
+            const offset = position - i
+            const distance = Math.abs(offset) <= n / 2 ? offset : offset - Math.sign(offset) * n
+            return <button key={src} type="button" className="perspective-slide" data-active={position === i}
+              data-near={Math.abs(distance) <= 2} tabIndex={position === i ? 0 : -1}
+              aria-label={`${position === i ? 'Open full-screen' : 'View'} ${alt(position)}`}
+              style={{ '--distance': Math.max(-3, Math.min(distance, 3)), '--depth': Math.min(Math.abs(distance), 3) }}
+              onClick={() => position === i ? setOpen(true) : select(() => position)}>
+              <Asset src={src} alt="" fit="contain" eager={position === i} />
+            </button>
+          })}
+        </div>
+        <div className="perspective-footer">
+          {expand}
+          <div className="perspective-controls">{arrow(-1)}<span aria-live="polite">{i + 1} / {n}</span>{arrow(1)}</div>
+        </div>
+        {captions[images[i]] && <p className="perspective-caption">{captions[images[i]]}</p>}
+      </> : (
+        <div className="gallery-layout" data-single={n === 1}>
+          <figure className="gallery-main">
+            {arrow(-1)}
+            <div className="gallery-stage" {...swipe} onAnimationEnd={(event) => {
+              if (event.animationName === 'gallery-circle-in') {
+                setSelection((current) => current.index === i ? { index: i, previous: null } : current)
+              }
+            }}>
+              {images[previous] && <Asset src={images[previous]} className="gallery-previous-image" eager />}
+              <Asset key={images[i]} src={images[i]} alt={alt(i)} fit="contain" eager className="gallery-current-image"
+                onLoad={({ currentTarget }) => { currentTarget.dataset.ready = 'true' }} />
+            </div>
+            {arrow(1)}
+            {n > 1 && <div className="thumbnail-rail">
+              <div className="thumbnails" role="group" aria-label="Select gallery image" style={{ '--thumbnail-count': n }}>
+                {images.map((src, position) => <button key={src} type="button" aria-pressed={i === position}
+                  aria-label={`View image ${position + 1}`} onClick={() => select(() => position)}>
+                  <Asset src={src} />
+                </button>)}
+              </div>
+            </div>}
+            <figcaption className="gallery-footer">
+              {expand}
+              <span aria-live="polite">{i + 1} / {n}</span>
+              {captions[images[i]] && <span>{captions[images[i]]}</span>}
+            </figcaption>
+          </figure>
+        </div>
+      )}
+      <Modal title={`Photo gallery · ${i + 1} / ${n}`} open={open} onClose={() => setOpen(false)} className="lightbox" onKeyDown={onKeyDown}>
+        <div className="gallery-main">{arrow(-1)}<div className="lightbox-image"><Asset src={images[i]} alt={alt(i)} fit="contain" /></div>{arrow(1)}</div>
       </Modal>
     </div>)
 }

@@ -15,12 +15,13 @@ export default function ProjectDetail() {
   const p = projects.find((x) => x.id === id)
   useSEO(p?.name, p?.short)
   if (!p) return <NotFound />
-  const imgs = [p.image, ...p.images].filter(Boolean), related = properties.filter((x) => x.projectId === p.id)
+  const imgs = [...new Set([p.image, ...p.images].filter(Boolean))]
+  const related = properties.filter((x) => x.projectId === p.id)
   return <>
     <PageHero image={p.image || p.images[0]} fallbackImage="/adb/page-banners/projects.webp" label={p.tag} title={p.name} text={p.location || 'ADB project portfolio'}><Breadcrumbs items={[['Projects', '/projects'], [p.name]]} /></PageHero>
     <div className="wrap section compact">
       <div className="detail-layout"><div className="detail-content">
-        <PhotoGallery images={imgs} captions={p.imageCaptions} name={p.name} fit={p.id === 'adb-heights' ? 'contain' : undefined} />
+        <PhotoGallery key={p.id} images={imgs} captions={p.imageCaptions} name={p.name} />
         <section className="detail-section"><h2>Project overview</h2><p>{p.description}</p>
           <dl className="facts"><div><dt>Location</dt><dd>{p.location || 'Awaiting ADB confirmation'}</dd></div><div><dt>Development status</dt><dd>Awaiting ADB confirmation</dd></div></dl></section>
         <section className="detail-section"><h2>Features & development details</h2><ul className="feature-list">{p.details.map((n) => <li key={n}>{n}</li>)}</ul></section>

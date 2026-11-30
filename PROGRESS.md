@@ -183,3 +183,64 @@ Increased the row and column gaps on property and project grids so lifted cards 
 Applied the same clearance between the Properties results controls and the first row of cards. Aligned the CEO message label, name and role to the reading edge of the justified paragraphs.
 
 Kept the Request Pricing link text and icon white on hover within property cards.
+
+## Portfolio photography and hero placement
+
+- Lowered the homepage tagline, headline, description and buttons by 24 px on desktop, 16 px on tablets and 12 px on phones while keeping the hero height.
+- Selected four distinct Regal City development photos from the shared collection. The main entrance is the cover and the gallery adds the roundabout, landscaped boulevard and park. Added both supplied aerial photos to ADB 100 Homes, both supplied exterior photos to the 2 Kanal project, and the supplied M Ahmad Raza portrait to the founder sections.
+- Optimized the supplied photos as high-quality WebP with light tonal and sharpening adjustments. Project galleries scale photos proportionally so portrait and landscape shots can be seen in full.
+- Added two ImageGen illustrations to Insights. The editorial prompts used warm stone, walnut and slate-blue tones for a mixed-use model with portfolio drawings and a side-by-side comparison of a villa design with a construction photo. Each image fills its card window. The assets are in `public/adb/portfolio/`.
+- Added a content migration and fresh-seed references for the new media. Existing admin-selected covers, founder portraits and insight images retain priority, and gallery entries are merged by path.
+
+The production build, local migration and five Laravel content tests passed. Chrome verified the three project galleries, the founder portrait, edge-to-edge Insights images, and the hero placement on desktop and phone.
+
+## Full-bleed project cards and Insight photography
+
+- Filled the project card frames edge to edge with proportional image crops. Project detail galleries keep the full photos available.
+- Reprocessed the supplied project photos from their originals with colour grading, fine sharpening and a 2,560 px long edge. The founder portrait was reprocessed at 1,600 px on its long edge.
+- Justified the paragraphs below the Insight covers with a controlled measure, automatic hyphenation and a natural last line.
+- Kept both illustrated covers and added real photo galleries. The ADB portfolio opens with the Sheikhupura office and includes Regal City, ADB Homes and the 2 Kanal villa. The Property Guide shows finished ADB Homes and construction progress at Regal City.
+- Added an editable Insight gallery field in the admin and seeded the two galleries while preserving existing entries.
+
+The production build, local migration and all 27 Laravel tests passed. Chrome verified edge-to-edge project card photos, the original covers, both galleries and justified article text.
+
+## Villa imagery and Insight article alignment
+
+- Added the two supplied 1 Kanal Villa elevations to the project gallery. The driveway elevation also serves as the project card cover. Gallery captions identify both views as 3D elevations.
+- Matched the three other villa photographs to the existing 2 Kanal Royal Classic Villa and added the street, corner and balcony views to its gallery. All five supplied images received a light colour grade and were exported as WebP with a 2,560 px long edge.
+- Aligned the justified paragraphs in both Insights articles with the left and right edges of their covers. The final line keeps its natural spacing.
+- Applied the villa media migration locally and added API checks for both project galleries. The production build and all 27 Laravel tests passed. Chrome verified the project card cover, both galleries and both Insight alignments at desktop and mobile widths.
+
+## Curated Insight galleries and photo quality
+
+- Curated ten images for each Insight. The ADB portfolio includes the office, finished development views and villa imagery, with 3D elevations identified in their captions. The Property Guide shows ten finished home exteriors. Replaced its cover with a finished home and removed the old construction-progress image from the gallery.
+- Regraded the supplied property, project, founder and team imagery. Architecture exports use a 2,560 px long edge. Tightened selected tall compositions around the building or landmark and kept the full width of each original. The team portraits use the existing published files as their source.
+- Changed the gallery stage and lightbox to follow the selected photo's proportions with a compact height limit. The Insight selectors show all ten thumbnails in a two-row grid. Property and project cards keep the complete photo in the foreground, with a soft image fill at the edges.
+- Applied the content migration locally. The production build, all 27 Laravel tests and Chrome checks passed. Chrome verified the 20 gallery images, cover selection, proportional sizing, lightboxes and card fitting at desktop and phone widths.
+
+## Gallery layouts and photo framing
+
+- Adapted the circular gallery reference for Projects and Properties using the site's existing React components and blue palette. Previous and next sit outside the photograph, circular thumbnails stack vertically on the right, and the full-screen action sits below the image. Each photo retains its proportions.
+- Adapted the perspective gallery reference for both Insights articles. The selected photograph is centered with neighboring frames angled behind it. The gallery supports swipe, keyboard and button navigation, full-screen viewing and reduced motion. The two ten-image collections remain available.
+- Restored the original illustrated Property Guide cover. Project and property card photos now span the card width. Wide compositions preserve the full width of the subject with a soft fade below. The founder and team photo frames follow the natural image proportions, removing the letterboxing.
+- Applied the cover migration locally. The production build, all 27 Laravel tests and desktop and mobile Chrome checks passed.
+
+## Carousel backgrounds and centered gallery controls
+
+- Removed the outer panel from the Insights carousel. Kept the pale blue inside the photo frames and behind the count, with a fully opaque active photo and lighter neighboring cards. The perspective cards stay within the viewport on desktop and mobile.
+- Removed the blurred image fill from the listing cards. Wide project photos such as the Kanal ADB Villa keep their full proportions above a compact title band.
+- Centered the full-screen action, image count and caption directly under the main photo. The action appears above the count, and the side arrows and right-hand thumbnails retain their positions.
+- The production build and desktop and mobile Chrome checks passed.
+
+## Perspective shading and a slower gallery reveal
+
+- Added soft shadows to the Insights carousel and applied a light blur and darkening to inactive photographs. The selected photograph remains sharp and at full brightness.
+- Matched the Kanal ADB Villa card to the Projects grid by restoring the shared card height and full-bleed cover treatment.
+- Slowed the circular photo transition to 900 milliseconds. The previous photograph stays visible while the next one opens from the center. The transition is disabled with reduced motion.
+- The production build and Chrome checks passed. Chrome verified the carousel styling and the progressing reveal on desktop and mobile, and matched the Villa card height to ADB Heights.
+
+## Gallery thumbnail sizing
+
+- Aligned the first and last circular thumbnails with the top and bottom edges of the main photo. The circle diameters now adapt to the photo height and the number of gallery images, keeping the whole rail visible without a scrollbar.
+- The production build passed. Chrome verified the five-photo villa gallery and a simulated 24-thumbnail rail on desktop and mobile, including alignment after selecting a different photo.
+- Cropped thumbnail photos to fill their circular frames edge to edge and removed the light border from inactive thumbnails. The selected and keyboard-focused thumbnails retain the blue outline.
