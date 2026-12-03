@@ -250,3 +250,10 @@ The production build, local migration and all 27 Laravel tests passed. Chrome ve
 - Softened the side fade on the Insight detail banners and removed the overlay across their photos. Moved the Insight carousel’s expand button onto the active card, adjusted the stage height for shorter viewports, and applied the rounded count badge across photo galleries. Chrome verified both Insight pages and the Project and Property galleries at laptop and mobile widths.
 - Restored the shared banner image treatment on both Insight details. The banners now use the short headings “ADB Portfolio” and “Property Photography,” with the full article titles under them in the Services subtitle style.
 - Shortened the second banner heading to “Photo Guide” and widened both Insight background images. A longer feathered transition now blends the left image edge into the navy background.
+
+## Admin sign-in layout
+
+- Reduced the sign-in card’s vertical spacing to fit shorter screens. The browser can still scroll when the form genuinely needs more space, such as on a very short screen with extra authentication content.
+- Chrome verified the sign-in page without scrollbars across five desktop and mobile viewport sizes. All 27 Laravel tests passed.
+- Fixed the outer sign-in viewport and versioned the admin stylesheet URL so browsers fetch the updated layout. Chrome wheel checks confirmed that the form stays stationary at all five tested sizes. An internal overflow area keeps fields reachable if additional authentication content exceeds the viewport.
+- Moved the generic sign-in error above Remember me. The same message appears for an incorrect password and an unrecognized email. Field-level validation retains its usual placement. All 28 Laravel tests passed.
