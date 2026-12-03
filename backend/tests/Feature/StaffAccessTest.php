@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Auth\Login;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Models\User;
@@ -41,6 +42,23 @@ class StaffAccessTest extends TestCase
         $this->get('/admin/users')->assertRedirect('/admin/login');
         $disabled = User::factory()->create(['active' => false])->assignRole('editor');
         $this->actingAs($disabled)->get('/admin')->assertForbidden();
+    }
+
+    public function test_invalid_login_credentials_show_above_remember_me(): void
+    {
+        $this->seed();
+        $user = User::factory()->create(['password' => Hash::make('correct-password')])->assignRole('editor');
+        Filament::setCurrentPanel(Filament::getPanel('admin'));
+        $message = __('filament-panels::auth/pages/login.messages.failed');
+
+        foreach ([$user->email, 'missing@example.test'] as $email) {
+            Livewire::test(Login::class)
+                ->fillForm(['email' => $email, 'password' => 'wrong-password'])
+                ->call('authenticate')
+                ->assertHasErrors(['data.credentials'])
+                ->assertHasNoErrors(['data.email', 'data.password'])
+                ->assertSeeInOrder(['Password', $message, 'Remember me']);
+        }
     }
 
     public function test_admin_avatars_use_white_email_initials_and_distinct_account_colors(): void

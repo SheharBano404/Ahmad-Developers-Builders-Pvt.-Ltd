@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Login;
 use App\Filament\EmailInitialAvatarProvider;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
@@ -31,11 +32,11 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->favicon('/adb/adb-mark.png')
-            ->login()
+            ->login(Login::class)
             ->profile()
             ->defaultAvatarProvider(EmailInitialAvatarProvider::class)
             ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): HtmlString => new HtmlString(
-                '<link rel="stylesheet" href="'.e(asset('css/adb-admin.css')).'" data-navigate-track>'
+                '<link rel="stylesheet" href="'.e(asset('css/adb-admin.css').'?v='.filemtime(public_path('css/adb-admin.css'))).'" data-navigate-track>'
             ))
             ->multiFactorAuthentication(AppAuthentication::make())
             ->colors([

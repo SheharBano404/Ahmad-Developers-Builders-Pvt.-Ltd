@@ -1,3 +1,44 @@
+html:has(> body.adb-admin-login) {
+    overflow: hidden;
+}
+
+body.adb-admin-login {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+.adb-admin-login .fi-simple-layout {
+    height: 100dvh;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.adb-admin-login .fi-simple-main-ctn {
+    align-items: safe center;
+}
+
+.adb-admin-login .fi-simple-main {
+    margin-block: clamp(.5rem, 3dvh, 2rem);
+    padding-block: clamp(.75rem, 5dvh, 3rem);
+}
+
+@media (max-height: 540px) {
+    .adb-admin-login .fi-simple-main {
+        margin-block: .5rem;
+    }
+
+    .adb-admin-login .fi-simple-page-content {
+        gap: .75rem;
+    }
+
+    .adb-admin-login .fi-simple-header .fi-logo {
+        margin-bottom: .5rem;
+    }
+}
+
 .adb-admin-card-layout {
     container: adb-admin-cards / inline-size;
 }
