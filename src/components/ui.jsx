@@ -23,8 +23,8 @@ export function Asset({ src, fallback, alt = '', className = '', fit, eager, onL
 export const Breadcrumbs = ({ items }) => (
   <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link>
     {items.map(([label, to]) => <span key={label}><ChevronRight size={13} />{to ? <Link to={to}>{label}</Link> : <span aria-current="page">{label}</span>}</span>)}</nav>)
-export const PageHero = ({ image, fallbackImage, label, title, text, children }) => (
-  <section className="page-hero">
+export const PageHero = ({ image, fallbackImage, label, title, text, children, wideImage }) => (
+  <section className={wideImage ? 'page-hero page-hero--wide-image' : 'page-hero'}>
     <div className="page-hero-media" aria-hidden="true">
       <Asset src={image} fallback={fallbackImage} eager />
     </div>
