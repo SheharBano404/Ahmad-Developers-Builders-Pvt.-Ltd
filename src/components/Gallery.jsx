@@ -58,11 +58,9 @@ export function PhotoGallery({ images, name, captions = {}, variant = 'circular'
               <Asset src={src} alt="" fit="contain" eager={position === i} />
             </button>
           })}
-        </div>
-        <div className="perspective-footer">
           {expand}
-          <div className="perspective-controls">{arrow(-1)}<span aria-live="polite">{i + 1} / {n}</span>{arrow(1)}</div>
         </div>
+        <div className="perspective-controls">{arrow(-1)}<span className="gallery-count" aria-live="polite">{i + 1} / {n}</span>{arrow(1)}</div>
         {captions[images[i]] && <p className="perspective-caption">{captions[images[i]]}</p>}
       </> : (
         <div className="gallery-layout" data-single={n === 1}>
@@ -73,9 +71,10 @@ export function PhotoGallery({ images, name, captions = {}, variant = 'circular'
                 setSelection((current) => current.index === i ? { index: i, previous: null } : current)
               }
             }}>
-              {images[previous] && <Asset src={images[previous]} className="gallery-previous-image" eager />}
+              {images[previous] && <Asset src={images[previous]} className="gallery-previous-image" fit="contain" eager />}
               <Asset key={images[i]} src={images[i]} alt={alt(i)} fit="contain" eager className="gallery-current-image"
                 onLoad={({ currentTarget }) => { currentTarget.dataset.ready = 'true' }} />
+              {expand}
             </div>
             {arrow(1)}
             {n > 1 && <div className="thumbnail-rail">
@@ -87,8 +86,7 @@ export function PhotoGallery({ images, name, captions = {}, variant = 'circular'
               </div>
             </div>}
             <figcaption className="gallery-footer">
-              {expand}
-              <span aria-live="polite">{i + 1} / {n}</span>
+              <span className="gallery-count" aria-live="polite">{i + 1} / {n}</span>
               {captions[images[i]] && <span>{captions[images[i]]}</span>}
             </figcaption>
           </figure>
